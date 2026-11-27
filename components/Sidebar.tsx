@@ -124,10 +124,7 @@ export function Sidebar() {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-white px-4 py-3 lg:hidden">
-        <Link href="/" className="font-heading text-lg font-bold text-ink-dark">
-          InterviewKickstart
-        </Link>
+      <div className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-white px-4 py-3 lg:hidden">
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -140,6 +137,9 @@ export function Sidebar() {
           </svg>
           Menu
         </button>
+        <Link href="/" className="font-heading text-lg font-bold text-ink-dark">
+          InterviewKickstart
+        </Link>
       </div>
 
       {/* Desktop sidebar */}
