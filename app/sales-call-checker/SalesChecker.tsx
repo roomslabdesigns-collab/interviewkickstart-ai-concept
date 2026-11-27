@@ -88,7 +88,7 @@ export function SalesChecker() {
       <DemoNotice ai={ai}>the 8 sample calls show pre-written labels. Pasted transcripts need the AI.</DemoNotice>
 
       <Card>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div>
             <p className="text-sm font-semibold text-ink">Sample calls</p>
             <p className="text-xs text-muted-2">Fictional sample calls, written for this demo.</p>
@@ -118,7 +118,7 @@ export function SalesChecker() {
               value={pasted}
               onChange={(e) => setPasted(e.target.value)}
               placeholder={"Advisor: Hi, thanks for joining…\nProspect: …"}
-              className="mt-2 w-full rounded-[3px] border border-border p-3 text-sm outline-none focus:border-accent"
+              className="mt-2 w-full rounded-lg border border-input p-3 text-sm outline-none focus:border-brand-bright focus:shadow-glow"
             />
             <Button
               variant="secondary"
@@ -135,7 +135,7 @@ export function SalesChecker() {
       </Card>
 
       {result ? (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-heading text-lg font-bold text-ink-dark">
@@ -201,7 +201,7 @@ export function SalesChecker() {
             </Card>
 
             <Card className="border-accent" data-testid="receipt">
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent">For the student</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-blue">For the student</p>
               <h2 className="font-heading text-lg font-bold text-ink-dark">Your promise receipt</h2>
               <p className="mt-1 text-sm text-muted">What was agreed on your call, in the company&apos;s written terms:</p>
               <ul className="mt-3 space-y-2 text-sm">
@@ -247,7 +247,7 @@ export function SalesChecker() {
                   return (
                     <tr key={c.id} className="border-t border-border align-top">
                       <td className="py-2 pr-3">
-                        <button type="button" className="text-left font-medium text-brand-deep underline" onClick={() => run(c, true)}>
+                        <button type="button" className="text-left font-medium text-link hover:underline" onClick={() => run(c, true)}>
                           {c.id} · {c.title}
                         </button>
                       </td>

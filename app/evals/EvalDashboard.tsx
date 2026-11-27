@@ -78,7 +78,7 @@ export function EvalDashboard() {
         </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-testid="scorecards">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" data-testid="scorecards">
         {EVAL_MODULES.map((m) => {
           const r = latest.get(m.id);
           const s = r?.scores;

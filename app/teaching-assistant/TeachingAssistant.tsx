@@ -173,7 +173,7 @@ export function TeachingAssistant() {
       </div>
 
       {view === "student" ? (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
           <Card className="flex flex-col self-start !p-0">
             <div className="border-b border-border px-5 py-3">
               <p className="font-heading font-bold text-ink-dark">Ask a doubt</p>
@@ -249,7 +249,7 @@ export function TeachingAssistant() {
                 onChange={(e) => setInput(e.target.value)}
                 maxLength={1000}
                 placeholder="Ask about this week's lessons…"
-                className="min-w-0 flex-1 rounded-[3px] border border-border px-3 py-2 text-base outline-none focus:border-accent"
+                className="min-w-0 flex-1 rounded-lg border border-input px-3 py-2 text-base outline-none focus:border-brand-bright focus:shadow-glow"
               />
               <Button type="submit" disabled={pending || !input.trim()}>
                 Ask
@@ -261,7 +261,7 @@ export function TeachingAssistant() {
           <Card className="!p-0">
             <div className="flex items-center justify-between border-b border-border px-5 py-3">
               <p className="font-heading font-bold text-ink-dark">Course material</p>
-              <label className="cursor-pointer text-sm font-medium text-brand-deep underline">
+              <label className="cursor-pointer text-sm font-medium text-link hover:underline">
                 Add notes (PDF or text)
                 <input type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" className="sr-only" onChange={onUpload} />
               </label>
@@ -345,7 +345,7 @@ function QueueRow({ item, onResolve }: { item: QueueItem; onResolve: (i: QueueIt
           rows={3}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          className="mt-1 w-full rounded-[3px] border border-border p-2 text-sm font-normal text-ink outline-none focus:border-accent"
+          className="mt-1 w-full rounded-lg border border-input p-2 text-sm font-normal text-ink outline-none focus:border-brand-bright focus:shadow-glow"
         />
       </label>
       <div className="mt-2 flex flex-wrap gap-2">

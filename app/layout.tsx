@@ -21,8 +21,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Sidebar />
           <div className="min-w-0 flex-1">
             <main>{children}</main>
-            <footer className="mt-16 border-t border-border py-8 text-center text-xs text-muted-2">
-              InterviewKickstart · portfolio concept · sample data only
+            <footer className="mt-16 bg-navy-2 px-4 py-8 text-center text-sm text-white/75">
+              <p className="font-heading font-bold text-white">InterviewKickstart</p>
+              <p className="mt-1">Independent portfolio concept · not affiliated with Interview Kickstart · sample data only</p>
             </footer>
           </div>
         </div>

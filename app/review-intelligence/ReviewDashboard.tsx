@@ -97,7 +97,7 @@ export function ReviewDashboard() {
       <DemoNotice ai={ai}>&quot;Load sample data&quot; shows pre-written labels. Your own reviews need the AI.</DemoNotice>
 
       <Card>
-        <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_auto]">
           <div>
             <label htmlFor="reviews-text" className="text-sm font-semibold text-ink">
               Paste reviews (one per line)
@@ -108,7 +108,7 @@ export function ReviewDashboard() {
               onChange={(e) => setText(e.target.value)}
               rows={4}
               placeholder="Paste reviews, complaints or support tickets…"
-              className="mt-2 w-full rounded-[3px] border border-border p-3 text-sm outline-none focus:border-accent"
+              className="mt-2 w-full rounded-lg border border-input p-3 text-sm outline-none focus:border-brand-bright focus:shadow-glow"
             />
           </div>
           <div className="flex flex-wrap items-start gap-3 lg:flex-col lg:pt-7">
@@ -118,7 +118,7 @@ export function ReviewDashboard() {
             <Button variant="secondary" onClick={analysePasted} disabled={pending || !text.trim()}>
               Analyse pasted text
             </Button>
-            <label className="cursor-pointer text-sm font-medium text-brand-deep underline">
+            <label className="cursor-pointer text-sm font-medium text-link hover:underline">
               Upload CSV
               <input type="file" accept=".csv,text/csv" className="sr-only" onChange={onFile} />
             </label>
@@ -177,7 +177,7 @@ function Dashboard({
         <KpiCard label="Severity-3 issues" value={kpis.severity3} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card data-testid="theme-chart">
           <h2 className="font-heading text-lg font-bold text-ink-dark">Themes by sentiment</h2>
           <div className="mt-4 h-[360px]">
@@ -255,7 +255,7 @@ function Dashboard({
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card data-testid="human-check">
           <h2 className="font-heading text-lg font-bold text-ink-dark">Needs human check ({check.length})</h2>
           <p className="text-sm text-muted-2">Labels with confidence below 0.7, often sarcasm or mixed reviews.</p>

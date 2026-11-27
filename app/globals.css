@@ -1,25 +1,32 @@
 @import "tailwindcss";
 
+/* Palette read from the reference site's computed styles (interviewkickstart.com). */
 @theme {
-  --color-ink: #324158;
+  --color-ink: #324158; /* headings and main text */
   --color-ink-dark: #101828;
-  --color-muted: #475467;
-  --color-muted-2: #667085;
+  --color-navy: #0c2941; /* strongest text */
+  --color-navy-2: #1f4768; /* dark section background */
+  --color-muted: #475467; /* secondary text */
+  --color-muted-2: #667085; /* tertiary text */
+  --color-slate-blue: #7897b2; /* labels, eyebrows, hints */
   --color-border: #e4e7ec;
+  --color-input: #d0d5dd; /* form field borders */
   --color-surface: #f9fafb;
   --color-accent: #3996d2;
   --color-accent-dark: #3478b0;
-  --color-brand-bright: #49a9f8; /* stat highlights on the reference site */
-  --color-brand-deep: #1567a5; /* links and active states */
+  --color-link: #429ae2; /* links */
+  --color-brand-bright: #49a9f8; /* highlights, selected tabs, stats */
+  --color-brand-deep: #1567a5; /* deep blue */
   --color-sky: #f2f9ff; /* hover backgrounds */
-  --color-sky-2: #edf6fe; /* selected backgrounds */
+  --color-sky-2: #edf6fe; /* selected / tinted backgrounds */
   --color-danger: #d14040;
   --color-success: #12b76a;
 
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-card: 0 0 5px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 12px rgba(73, 169, 248, 0.25);
 }
 
 html {
@@ -34,8 +41,14 @@ body {
   line-height: 1.5;
 }
 
+/* Hero: soft blue wash with a faint grid, as on the reference site. */
 .hero-bg {
-  background: linear-gradient(180deg, #eaf4fd 0%, #ffffff 100%);
+  background-color: #f2f9ff;
+  background-image:
+    linear-gradient(180deg, rgba(237, 246, 254, 0) 0%, #ffffff 100%),
+    linear-gradient(rgba(73, 169, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 169, 248, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
 }
 
 .btn-primary {
@@ -45,7 +58,12 @@ body {
   filter: brightness(1.05);
 }
 
+.frosted {
+  background: rgba(250, 253, 255, 0.86);
+  backdrop-filter: blur(8px);
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-brand-bright);
   outline-offset: 2px;
 }

@@ -153,7 +153,7 @@ export function Assessment() {
 
         {s?.kind === "mcq" && current ? (
           <div className="mt-5" data-testid="mcq">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">{bank.areas.find((a) => a.id === current.area)?.name}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-blue">{bank.areas.find((a) => a.id === current.area)?.name}</p>
             <h2 className="mt-1 font-heading text-lg font-bold text-ink-dark">{current.q}</h2>
             <div className="mt-4 grid gap-2">
               {shuffledOptions(current).options.map((o, i) => (
@@ -200,7 +200,7 @@ export function Assessment() {
 
         {s?.kind === "scenario" ? (
           <div className="mt-5" data-testid="scenario">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Scenario</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-blue">Scenario</p>
             <h2 className="mt-1 font-heading text-lg font-bold text-ink-dark">{bank.scenario.prompt}</h2>
             <textarea
               rows={6}
@@ -208,7 +208,7 @@ export function Assessment() {
               onChange={(e) => setScenario(e.target.value)}
               maxLength={4000}
               aria-label="Your answer"
-              className="mt-4 w-full rounded-[3px] border border-border p-3 text-sm outline-none focus:border-accent"
+              className="mt-4 w-full rounded-lg border border-input p-3 text-sm outline-none focus:border-brand-bright focus:shadow-glow"
               placeholder="A few sentences is enough."
             />
             <Button className="mt-3" onClick={submitScenario} disabled={pending || !scenario.trim()}>
@@ -255,7 +255,7 @@ function Results({ role, answers, grade, onRestart }: { role: RoleKey; answers: 
             </RadarChart>
           </ResponsiveContainer>
         </div>
-        <button type="button" className="text-sm font-medium text-brand-deep underline" onClick={() => setShowRubric((v) => !v)}>
+        <button type="button" className="text-sm font-medium text-link hover:underline" onClick={() => setShowRubric((v) => !v)}>
           How was this scored?
         </button>
         {showRubric ? (
@@ -277,7 +277,7 @@ function Results({ role, answers, grade, onRestart }: { role: RoleKey; answers: 
         ) : null}
       </Card>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card>
           <h3 className="font-heading text-lg font-bold text-ink-dark">Your strengths</h3>
           <ul className="mt-2 space-y-2 text-sm text-ink">
@@ -301,7 +301,7 @@ function Results({ role, answers, grade, onRestart }: { role: RoleKey; answers: 
         <div className="mt-3 grid gap-4 md:grid-cols-3">
           {path.map((b) => (
             <div key={b.weeks} className="rounded border border-border p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent">{b.weeks}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-blue">{b.weeks}</p>
               <p className="mt-1 font-semibold text-ink-dark">{b.focus}</p>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
                 {b.topics.map((t) => (

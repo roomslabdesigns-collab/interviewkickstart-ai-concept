@@ -42,11 +42,10 @@ Visit → Assess → Buy → Learn → Practise → Review
 
 Based only on public information:
 
-1. Learning about programs means booking a webinar; there's no quick, honest answer for a curious visitor.
-2. Freshers and career switchers get the same pitch as senior engineers, with no clear starting point.
-3. Public reviews describe promises on sales calls that weren't kept, which leads to refund fights and 1-star reviews.
-4. Reviews say quality drops after the first weeks: bigger classes and doubts that go unanswered.
-5. 1:1 mock interviews are the most valued part of the program, but they're limited and expensive to scale.
+1. Freshers and career switchers get the same pitch as senior engineers, with no clear starting point.
+2. Public reviews describe promises on sales calls that weren't kept, which leads to refund fights and 1-star reviews.
+3. Reviews say quality drops after the first weeks: bigger classes and doubts that go unanswered.
+4. 1:1 mock interviews are the most valued part of the program, but they're limited and expensive to scale.
 
 ## The six modules
 

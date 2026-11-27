@@ -230,7 +230,7 @@ export function MockInterview() {
               {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")} / suggested {Math.round(suggested / 60)} min
             </span>
           </div>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-accent">Interviewer</p>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-blue">Interviewer</p>
           <h2 className="mt-1 font-heading text-lg font-bold text-ink-dark" data-testid="question">
             {pending ? "…" : question}
           </h2>
@@ -242,7 +242,7 @@ export function MockInterview() {
             aria-label="Your answer"
             maxLength={6000}
             placeholder={mode === "Voice" ? "Press the mic and speak, or type." : "Type your answer…"}
-            className="mt-4 w-full rounded-[3px] border border-border p-3 text-sm outline-none focus:border-accent"
+            className="mt-4 w-full rounded-lg border border-input p-3 text-sm outline-none focus:border-brand-bright focus:shadow-glow"
           />
           <div className="mt-3 flex flex-wrap gap-3">
             <Button onClick={submit} disabled={pending || !answer.trim()}>

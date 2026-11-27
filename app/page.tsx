@@ -23,10 +23,10 @@ export default function HomePage() {
             <li key={m.slug} className="relative">
               <Link
                 href={`/${m.slug}`}
-                className="flex h-full flex-col rounded-lg border border-border bg-white p-4 shadow-[var(--shadow-card)] transition hover:border-accent"
+                className="flex h-full flex-col rounded-lg border border-border bg-white p-4 shadow-card transition hover:border-accent"
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wide text-accent">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-blue">
                     {i + 1}. {m.journeyStep}
                   </span>
                   {m.built ? <Tag tone="green">Live</Tag> : null}
@@ -40,7 +40,7 @@ export default function HomePage() {
         {evals ? (
           <p className="mt-6 text-sm text-muted">
             Every module is checked by the{" "}
-            <Link href="/evals" className="font-medium text-brand-deep underline">
+            <Link href="/evals" className="font-medium text-link hover:underline">
               Evals &amp; Metrics
             </Link>{" "}
             dashboard: correct, safe, grounded and handed off when it should be.

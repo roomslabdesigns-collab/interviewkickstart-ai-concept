@@ -13,16 +13,16 @@ function NavLink({ item, active, onNavigate }: { item: Item; active: boolean; on
       href={item.href}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
-      className={`group flex items-center gap-3 rounded-md border-l-[3px] px-3 py-2.5 text-sm transition ${
+      className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
         active
-          ? "border-brand-deep bg-sky-2 font-semibold text-brand-deep"
-          : "border-transparent font-medium text-ink hover:bg-sky hover:text-brand-deep"
+          ? "bg-brand-bright font-semibold text-white shadow-glow [&_svg]:text-white"
+          : "font-medium text-ink hover:bg-sky hover:text-brand-deep"
       }`}
     >
       {item.badge}
       <span className="min-w-0 flex-1">
         <span className="block truncate">{item.label}</span>
-        {item.hint ? <span className={`block text-xs font-normal ${active ? "text-brand-deep/80" : "text-muted-2"}`}>{item.hint}</span> : null}
+        {item.hint ? <span className={`block text-xs font-normal ${active ? "text-white/85" : "text-slate-blue"}`}>{item.hint}</span> : null}
       </span>
     </Link>
   );
@@ -33,7 +33,7 @@ function StepBadge({ n, active }: { n: number; active: boolean }) {
     <span
       aria-hidden="true"
       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-        active ? "btn-primary text-white" : "bg-sky-2 text-brand-deep group-hover:bg-white"
+        active ? "bg-white text-brand-bright" : "bg-sky-2 text-brand-deep group-hover:bg-white"
       }`}
     >
       {n}
@@ -68,7 +68,7 @@ function SidebarContent({ onNavigate }: { onNavigate: () => void }) {
         <NavLink item={{ href: "/", label: "Home", badge: <Icon d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /> }} active={isActive("/")} onNavigate={onNavigate} />
 
         <div>
-          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-2">AI features</p>
+          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-blue">AI features</p>
           <ul className="space-y-1" data-testid="sidebar-features">
             {features.map((m, i) => {
               const href = `/${m.slug}`;
@@ -83,7 +83,7 @@ function SidebarContent({ onNavigate }: { onNavigate: () => void }) {
         </div>
 
         <div>
-          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-2">Insights</p>
+          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-blue">Insights</p>
           <ul className="space-y-1">
             {evals ? (
               <li>
@@ -124,7 +124,7 @@ export function Sidebar() {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-white px-4 py-3 lg:hidden">
+      <div className="frosted sticky top-0 z-30 flex items-center gap-3 border-b border-border px-4 py-3 lg:hidden">
         <button
           type="button"
           onClick={() => setOpen(true)}

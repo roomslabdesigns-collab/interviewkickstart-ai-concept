@@ -24,7 +24,9 @@
 - Secondary button: white, 1px #3478B0 border and text, radius 3px.
 - Cards: white, 1px border, radius 8px, shadow 0 1px 2px rgba(16,24,40,0.05).
 - Max width 1200px, generous white space, fully responsive.
-- Extra tokens from the reference site: brand-bright #49A9F8 (stat highlights), brand-deep #1567A5 (links, active states), sky #F2F9FF (hover), sky-2 #EDF6FE (selected).
+- Extra tokens from the reference site: brand-bright #49A9F8 (stats, selected tabs/chips/sidebar item), link #429AE2, slate-blue #7897B2 (labels), navy #0C2941, navy-2 #1F4768 (footer), input #D0D5DD, brand-deep #1567A5, sky #F2F9FF (hover), sky-2 #EDF6FE.
+- Component style from the reference site: 8px radius, card shadow 0 0 5px rgba(0,0,0,.1), blue glow 0 0 12px rgba(73,169,248,.25) on selected/focus, centred Manrope page titles on a light-blue grid band.
+- On phones, grids use grid-cols-1 so columns shrink (no horizontal scroll at 360px).
 - Navigation is a left sidebar listing every AI feature (slide-out drawer on mobile).
 - Build shared components first and reuse them: Sidebar, Button, Card, Chip, Tag, DisclaimerBar, KpiCard.
 

@@ -121,7 +121,7 @@ export function AdvisorChat() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
       {/* Left: chat */}
       <Card className="flex flex-col self-start !p-0">
         <div className="border-b border-border px-5 py-3">
@@ -158,7 +158,7 @@ export function AdvisorChat() {
             onChange={(e) => setInput(e.target.value)}
             maxLength={1000}
             placeholder={currentStep ? "Pick an option above, or ask a question…" : "Ask anything about the programs…"}
-            className="min-w-0 flex-1 rounded-[3px] border border-border px-3 py-2 text-base outline-none focus:border-accent"
+            className="min-w-0 flex-1 rounded-lg border border-input px-3 py-2 text-base outline-none focus:border-brand-bright focus:shadow-glow"
           />
           <Button type="submit" disabled={pending || !input.trim()}>
             Send
