@@ -178,7 +178,7 @@ Browser (React client components)
 
 ```
 app/                      pages (one folder per module) + app/api/<module>/route.ts
-components/               shared UI: Button, Card, Chip, Tag, DisclaimerBar, KpiCard, TopNav…
+components/               shared UI: Sidebar, Button, Card, Chip, Tag, DisclaimerBar, KpiCard…
 lib/ai/                   client, models, guardrails, JSON helper, prompts/<module>.ts
 lib/<module>/             module logic (advisor, reviews, sales, assessment, interview, tutor)
 lib/retrieval/            BM25 retrieval + hand-off gate for the teaching assistant

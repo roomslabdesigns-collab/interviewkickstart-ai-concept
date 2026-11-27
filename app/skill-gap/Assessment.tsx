@@ -255,7 +255,7 @@ function Results({ role, answers, grade, onRestart }: { role: RoleKey; answers: 
             </RadarChart>
           </ResponsiveContainer>
         </div>
-        <button type="button" className="text-sm font-medium text-accent-dark underline" onClick={() => setShowRubric((v) => !v)}>
+        <button type="button" className="text-sm font-medium text-brand-deep underline" onClick={() => setShowRubric((v) => !v)}>
           How was this scored?
         </button>
         {showRubric ? (

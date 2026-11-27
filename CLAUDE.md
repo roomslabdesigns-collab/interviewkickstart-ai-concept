@@ -24,7 +24,9 @@
 - Secondary button: white, 1px #3478B0 border and text, radius 3px.
 - Cards: white, 1px border, radius 8px, shadow 0 1px 2px rgba(16,24,40,0.05).
 - Max width 1200px, generous white space, fully responsive.
-- Build shared components first and reuse them: Button, Card, Chip, Tag, DisclaimerBar, KpiCard.
+- Extra tokens from the reference site: brand-bright #49A9F8 (stat highlights), brand-deep #1567A5 (links, active states), sky #F2F9FF (hover), sky-2 #EDF6FE (selected).
+- Navigation is a left sidebar listing every AI feature (slide-out drawer on mobile).
+- Build shared components first and reuse them: Sidebar, Button, Card, Chip, Tag, DisclaimerBar, KpiCard.
 
 ## Layout
 app/ (pages + app/api/<module>/route.ts), components/, lib/ai/ (client.ts, models.ts, guardrails.ts, json.ts, prompts/<module>.ts), lib/retrieval/, data/ (knowledge.json, written_terms.json, samples/, evals/, assessment/), tests/.

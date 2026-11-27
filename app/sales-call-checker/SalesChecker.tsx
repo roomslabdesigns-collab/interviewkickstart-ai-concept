@@ -247,7 +247,7 @@ export function SalesChecker() {
                   return (
                     <tr key={c.id} className="border-t border-border align-top">
                       <td className="py-2 pr-3">
-                        <button type="button" className="text-left font-medium text-accent-dark underline" onClick={() => run(c, true)}>
+                        <button type="button" className="text-left font-medium text-brand-deep underline" onClick={() => run(c, true)}>
                           {c.id} · {c.title}
                         </button>
                       </td>

@@ -40,7 +40,7 @@ export default function HomePage() {
         {evals ? (
           <p className="mt-6 text-sm text-muted">
             Every module is checked by the{" "}
-            <Link href="/evals" className="font-medium text-accent-dark underline">
+            <Link href="/evals" className="font-medium text-brand-deep underline">
               Evals &amp; Metrics
             </Link>{" "}
             dashboard: correct, safe, grounded and handed off when it should be.

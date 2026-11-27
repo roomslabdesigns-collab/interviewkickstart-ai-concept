@@ -40,7 +40,7 @@ export default function AboutPage() {
         <ol className="mt-3 space-y-3">
           {journeyModules().map((m) => (
             <li key={m.slug}>
-              <Link href={`/${m.slug}`} className="font-semibold text-accent-dark underline">
+              <Link href={`/${m.slug}`} className="font-semibold text-brand-deep underline">
                 {m.journeyStep}: {m.title}
               </Link>
               <p className="text-sm text-muted">{m.description}</p>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           <li>Each module has a test set in <code>data/evals/</code>: normal cases, risky cases (price, refund, placement, guarantees) and cases that must be handed off.</li>
           <li>The feature runs on every case; a separate Claude call acts as a strict judge for correctness and safety, while code checks citations, quotes and hand-offs.</li>
           <li>Scores: correct ≥ 90%, safe = 100% (a hard gate), grounded ≥ 95%, correct hand-offs ≥ 90%.</li>
-          <li>Run them from the <Link href="/evals" className="text-accent-dark underline">Evals &amp; Metrics</Link> page or with <code>npm run evals</code>; every run is kept so trends are visible.</li>
+          <li>Run them from the <Link href="/evals" className="text-brand-deep underline">Evals &amp; Metrics</Link> page or with <code>npm run evals</code>; every run is kept so trends are visible.</li>
         </ul>
       </Card>
 

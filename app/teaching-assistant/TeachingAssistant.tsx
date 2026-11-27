@@ -261,7 +261,7 @@ export function TeachingAssistant() {
           <Card className="!p-0">
             <div className="flex items-center justify-between border-b border-border px-5 py-3">
               <p className="font-heading font-bold text-ink-dark">Course material</p>
-              <label className="cursor-pointer text-sm font-medium text-accent-dark underline">
+              <label className="cursor-pointer text-sm font-medium text-brand-deep underline">
                 Add notes (PDF or text)
                 <input type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" className="sr-only" onChange={onUpload} />
               </label>

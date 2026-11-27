@@ -9,6 +9,10 @@
   --color-surface: #f9fafb;
   --color-accent: #3996d2;
   --color-accent-dark: #3478b0;
+  --color-brand-bright: #49a9f8; /* stat highlights on the reference site */
+  --color-brand-deep: #1567a5; /* links and active states */
+  --color-sky: #f2f9ff; /* hover backgrounds */
+  --color-sky-2: #edf6fe; /* selected backgrounds */
   --color-danger: #d14040;
   --color-success: #12b76a;
 

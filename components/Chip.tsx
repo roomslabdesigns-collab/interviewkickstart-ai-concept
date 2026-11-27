@@ -9,8 +9,8 @@ export function Chip({ selected = false, className = "", type = "button", ...pro
       aria-pressed={selected}
       className={`rounded-full border px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
         selected
-          ? "border-accent bg-accent text-white"
-          : "border-border bg-white text-ink hover:border-accent hover:text-accent-dark"
+          ? "border-brand-deep bg-sky-2 text-brand-deep"
+          : "border-border bg-white text-ink hover:border-accent hover:bg-sky hover:text-brand-deep"
       } ${className}`}
       {...props}
     />

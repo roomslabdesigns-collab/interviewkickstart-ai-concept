@@ -4,7 +4,7 @@ type Tone = "grey" | "blue" | "green" | "red" | "amber";
 
 const tones: Record<Tone, string> = {
   grey: "bg-surface text-muted-2 border-border",
-  blue: "bg-[#EAF4FD] text-accent-dark border-[#C9E3F8]",
+  blue: "bg-sky-2 text-brand-deep border-[#C9E3F8]",
   green: "bg-[#ECFDF3] text-[#027A48] border-[#ABEFC6]",
   red: "bg-[#FEF3F2] text-danger border-[#FECDCA]",
   amber: "bg-[#FFFAEB] text-[#B54708] border-[#FEDF89]",

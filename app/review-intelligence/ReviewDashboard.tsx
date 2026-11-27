@@ -118,7 +118,7 @@ export function ReviewDashboard() {
             <Button variant="secondary" onClick={analysePasted} disabled={pending || !text.trim()}>
               Analyse pasted text
             </Button>
-            <label className="cursor-pointer text-sm font-medium text-accent-dark underline">
+            <label className="cursor-pointer text-sm font-medium text-brand-deep underline">
               Upload CSV
               <input type="file" accept=".csv,text/csv" className="sr-only" onChange={onFile} />
             </label>
