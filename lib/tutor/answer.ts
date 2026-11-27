@@ -5,16 +5,10 @@ import { checkReply, detectRisk, limitWords } from "@/lib/ai/guardrails";
 import { TutorSchema, tutorSystem, tutorUser, type TutorMode } from "@/lib/ai/prompts/tutor";
 import { retrieve, shouldHandOff, type Passage } from "@/lib/retrieval/course";
 
-export const HANDOFF_MESSAGE = "I'm not confident about this one. I've sent it to your instructor.";
+import { HANDOFF_MESSAGE, type TutorResult } from "./constants";
+import { demoTutorAnswer } from "./demo";
 
-export type TutorResult = {
-  handoff: boolean;
-  answer: string;
-  citations: { id: string; label: string }[];
-  confidence: number;
-  draft: string | null; // AI draft for the instructor when handed off
-  mode: "ai" | "demo";
-};
+export { HANDOFF_MESSAGE, type TutorResult };
 
 function cite(ids: string[], passages: Passage[]) {
   return ids
@@ -24,8 +18,8 @@ function cite(ids: string[], passages: Passage[]) {
 }
 
 export async function answerDoubt(question: string, mode: TutorMode, previousAnswer: string | null, extra: Passage[]): Promise<TutorResult> {
-  const ai = aiEnabled();
-  const base = { mode: ai ? ("ai" as const) : ("demo" as const) };
+  if (!aiEnabled()) return demoTutorAnswer(question, mode, extra);
+  const base = { mode: "ai" as const };
   // Policy questions never get an AI answer.
   if (detectRisk(question)) {
     return { ...base, handoff: true, answer: HANDOFF_MESSAGE, citations: [], confidence: 0, draft: null };
@@ -33,13 +27,6 @@ export async function answerDoubt(question: string, mode: TutorMode, previousAns
 
   const r = retrieve(question, extra);
   const weak = mode === "answer" && shouldHandOff(r);
-
-  if (!ai) {
-    if (weak) return { ...base, handoff: true, answer: HANDOFF_MESSAGE, citations: [], confidence: r.coverage, draft: null };
-    const top = r.passages[0];
-    const text = mode === "answer" ? limitWords(top.text, 80) : "This option needs the AI. Here's the most relevant passage again: " + limitWords(top.text, 60);
-    return { ...base, handoff: false, answer: text, citations: cite([top.id], r.passages), confidence: r.coverage, draft: null };
-  }
 
   const out = await callJson({
     schema: TutorSchema,

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -16,7 +17,7 @@ export function EvalDashboard() {
   const [notes, setNotes] = useState<Partial<Record<EvalModuleId, string>>>({});
 
   useEffect(() => {
-    fetch("/api/evals")
+    apiFetch("/api/evals")
       .then((r) => r.json())
       .then((d: { history: ModuleRun[]; ai: boolean }) => {
         setHistory(d.history);
@@ -34,7 +35,7 @@ export function EvalDashboard() {
   async function run(id: EvalModuleId) {
     setRunning((s) => new Set(s).add(id));
     try {
-      const res = await fetch("/api/evals", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ module: id }) });
+      const res = await apiFetch("/api/evals", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ module: id }) });
       const r = (await res.json()) as ModuleRun;
       if (r.status === "ok") setHistory((h) => [...h, r]);
       setNotes((n) => ({ ...n, [id]: r.status === "ok" ? undefined : r.message }));

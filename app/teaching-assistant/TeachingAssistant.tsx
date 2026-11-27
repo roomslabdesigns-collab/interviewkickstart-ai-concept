@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -70,7 +71,7 @@ export function TeachingAssistant() {
     setMessages((m) => [...m, { id: nextId++, from: "student", text: label ?? question }]);
     const t0 = nowMs();
     try {
-      const res = await fetch("/api/tutor", {
+      const res = await apiFetch("/api/tutor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question, mode, previousAnswer, extra: [...notes, ...faq] }),
@@ -122,7 +123,7 @@ export function TeachingAssistant() {
     if (file.type === "application/pdf") {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch("/api/notes", { method: "POST", body: form });
+      const res = await apiFetch("/api/notes", { method: "POST", body: form });
       const data = (await res.json()) as { text?: string; error?: string };
       if (!data.text) return setError(data.error ?? "Couldn't read that file.");
       text = data.text;

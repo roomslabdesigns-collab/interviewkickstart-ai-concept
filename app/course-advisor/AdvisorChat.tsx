@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -96,7 +97,7 @@ export function AdvisorChat() {
     setMessages((m) => [...m, msg({ from: "user", text: question })]);
     setPending(true);
     try {
-      const res = await fetch("/api/advisor", {
+      const res = await apiFetch("/api/advisor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

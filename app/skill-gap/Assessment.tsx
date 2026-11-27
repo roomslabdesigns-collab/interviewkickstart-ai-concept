@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useMemo, useState } from "react";
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Legend, ResponsiveContainer, Tooltip } from "recharts";
 import { Button } from "@/components/Button";
@@ -94,7 +95,7 @@ export function Assessment() {
     setPending(true);
     setError(null);
     try {
-      const res = await fetch("/api/assessment", {
+      const res = await apiFetch("/api/assessment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role, answer: scenario }),

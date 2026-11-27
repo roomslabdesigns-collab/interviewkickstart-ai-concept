@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useEffect, useState } from "react";
 
 /** null while loading, then true/false. */
@@ -7,7 +8,7 @@ export function useAiStatus(): boolean | null {
   const [ai, setAi] = useState<boolean | null>(null);
   useEffect(() => {
     let alive = true;
-    fetch("/api/status")
+    apiFetch("/api/status")
       .then((r) => r.json())
       .then((d: { ai: boolean }) => alive && setAi(Boolean(d.ai)))
       .catch(() => alive && setAi(false));

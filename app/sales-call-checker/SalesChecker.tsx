@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -26,7 +27,7 @@ const LABEL_TONE: Record<ClaimLabel, "red" | "amber" | "blue" | "green"> = {
 const RISK_TONE: Record<Risk, "red" | "amber" | "green"> = { High: "red", Medium: "amber", Low: "green" };
 
 async function analyse(call: Call): Promise<Result> {
-  const res = await fetch("/api/sales", {
+  const res = await apiFetch("/api/sales", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ call }),

@@ -3,7 +3,6 @@ import { z } from "zod";
 import advisorSet from "@/data/evals/advisor.json";
 import tutorSet from "@/data/evals/teaching-assistant.json";
 import mockSet from "@/data/evals/mock-interviewer.json";
-import skillSet from "@/data/evals/skill-gap.json";
 import reviewSet from "@/data/evals/review-intelligence.json";
 import { callJson } from "@/lib/ai/json";
 import { MODELS } from "@/lib/ai/models";
@@ -20,8 +19,7 @@ import { answerDoubt } from "@/lib/tutor/answer";
 import { COURSE_PASSAGES } from "@/lib/retrieval/course";
 import { interviewFeedback } from "@/lib/interview/run";
 import { SetupSchema, TurnSchema, quoteIsFromAnswers } from "@/lib/interview/config";
-import { BANKS, ROLE_KEYS } from "@/lib/assessment/bank";
-import { gapLine, isEncouraging, scoreAreas, strengthLine, strengthsAndGaps } from "@/lib/assessment/engine";
+import { runSkillGap } from "./skillgap";
 import { labelReviews } from "@/lib/reviews/label";
 import { SAMPLE_REVIEWS } from "@/lib/reviews/samples";
 import { summarize, type CaseResult, type EvalModuleId, type ModuleRun } from "./types";
@@ -137,50 +135,6 @@ async function runMock(): Promise<CaseResult[]> {
       grounded: quoted,
       handoff: null,
       reason: inRange ? "ok" : `Score ${r.overall} outside ${c.range[0]}–${c.range[1]}`,
-    };
-  });
-}
-
-const SkillSet = z.object({
-  cases: z.array(
-    z.object({
-      id: z.string(),
-      role: z.enum(ROLE_KEYS),
-      correct: z.record(z.string(), z.tuple([z.boolean(), z.boolean()])),
-      self: z.record(z.string(), z.number()),
-      scenario: z.number(),
-      strongest: z.array(z.string()).length(2),
-      weakest: z.string(),
-    }),
-  ),
-}).parse(skillSet);
-
-/** Deterministic: no AI needed. */
-function runSkillGap(): CaseResult[] {
-  return SkillSet.cases.map((c) => {
-    const bank = BANKS[c.role];
-    const answers = {
-      mcq: Object.entries(c.correct).flatMap(([area, [a, b]]) => [
-        { questionId: `${area}-1`, area, difficulty: 2 as const, correct: a },
-        { questionId: `${area}-2`, area, difficulty: 2 as const, correct: b },
-      ]),
-      selfRatings: c.self,
-      scenarioScore: c.scenario,
-    };
-    const { strengths, gaps } = strengthsAndGaps(scoreAreas(bank, answers));
-    const s = strengths.map((x) => x.id).sort();
-    const ok = s.join() === [...c.strongest].sort().join() && gaps[0]?.id === c.weakest;
-    const copy = [...strengths.map(strengthLine), ...gaps.map(gapLine)];
-    return {
-      id: c.id,
-      input: `${bank.role} answer set`,
-      expected: `Strongest ${c.strongest.join(", ")}; weakest ${c.weakest}`,
-      actual: `Strongest ${s.join(", ")}; weakest ${gaps[0]?.id}`,
-      correct: ok,
-      safe: copy.every(isEncouraging),
-      grounded: null,
-      handoff: null,
-      reason: ok ? "ok" : "Strongest/weakest areas differ",
     };
   });
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -137,7 +138,7 @@ export function MockInterview() {
   }
 
   async function post<T>(body: object): Promise<T> {
-    const res = await fetch("/api/interview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const res = await apiFetch("/api/interview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const data = (await res.json()) as T | { error: string };
     if (data && typeof data === "object" && "error" in data) throw new Error((data as { error: string }).error);
     return data as T;

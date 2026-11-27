@@ -1,11 +1,9 @@
 import "server-only";
 import { callJson } from "@/lib/ai/json";
 import { MODELS } from "@/lib/ai/models";
-import { checkReply } from "@/lib/ai/guardrails";
 import { REVIEWS_SYSTEM, ReviewBatchSchema, reviewsUserMessage } from "@/lib/ai/prompts/reviews";
 import { aiEnabled } from "@/lib/ai/status";
-import { demoLabelFor } from "./samples";
-import { templateReply } from "./replies";
+import { demoLabelReviews, withReply } from "./demo";
 import type { LabelledReview, ReviewInput, ReviewLabel, Theme } from "./schema";
 
 const BATCH_SIZE = 10;
@@ -19,22 +17,12 @@ function clamp(label: ReviewLabel): ReviewLabel {
   };
 }
 
-function withReply(r: ReviewInput, label: ReviewLabel, draft: string | null): LabelledReview {
-  let reply: string | null = null;
-  if (label.sentiment !== "positive") {
-    reply = draft && draft.trim() && checkReply(draft).ok ? draft.trim() : templateReply(label.themes);
-  }
-  return { ...r, ...label, reply };
-}
-
 export type LabelResult = { rows: LabelledReview[]; mode: "ai" | "demo" };
 
 export async function labelReviews(reviews: ReviewInput[]): Promise<LabelResult> {
   if (!aiEnabled()) {
-    const demo = reviews.map((r) => ({ r, label: demoLabelFor(r) }));
-    if (demo.every((d) => d.label)) {
-      return { rows: demo.map(({ r, label }) => withReply(r, label!, null)), mode: "demo" };
-    }
+    const demo = demoLabelReviews(reviews);
+    if (demo) return { rows: demo, mode: "demo" };
   }
 
   const batches: ReviewInput[][] = [];
