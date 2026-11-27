@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "evals": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/evals.mts"
+    "evals": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/evals.mts",
+    "screenshots": "tsx scripts/screenshots.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

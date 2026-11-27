@@ -21,8 +21,24 @@ Visit → Assess → Buy → Learn → Practise → Review
 
 ---
 
+## Screenshots
+
+![Home: six AI features across the learner journey, with sidebar navigation](docs/screenshots/01-home.png)
+
+| | |
+|---|---|
+| **1. Course Advisor**: guided profile, recommendation, honest placement hand-off<br>![Course Advisor](docs/screenshots/02-course-advisor.png) | **2. Skill-Gap Assessment**: radar vs role target, strengths, growth areas<br>![Skill-Gap Assessment](docs/screenshots/03-skill-gap.png) |
+| **3. Sales-Call Checker**: highlighted claims, scorecard, promise receipt<br>![Sales-Call Checker](docs/screenshots/04-sales-call-checker.png) | **4. AI Teaching Assistant**: cited answer, instructor hand-off, lesson panel<br>![AI Teaching Assistant](docs/screenshots/05-teaching-assistant.png) |
+| **5. AI Mock Interviewer**: rubric feedback that quotes the candidate<br>![AI Mock Interviewer](docs/screenshots/06-mock-interviewer.png) | **6. Review Intelligence**: KPIs, themes by sentiment, journey heatmap, top issues<br>![Review Intelligence](docs/screenshots/07-review-intelligence.png) |
+| **Evals & Metrics**: per-module scorecards against targets<br>![Evals & Metrics](docs/screenshots/08-evals.png) | **Mobile**: slide-out sidebar menu<br><img src="docs/screenshots/09-mobile-menu.png" alt="Mobile menu" width="260"> |
+
+Screenshots show demo mode (sample data, no API key). Regenerate them with `npm run screenshots` while the app is running on port 3100.
+
+---
+
 ## Table of contents
 
+1. [Screenshots](#screenshots)
 1. [The problem](#the-problem)
 2. [The six modules](#the-six-modules)
 3. [Guardrails (how the AI stays honest)](#guardrails)
