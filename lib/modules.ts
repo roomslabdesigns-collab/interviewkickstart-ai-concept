@@ -23,7 +23,7 @@ export const MODULES: ModuleInfo[] = [
     title: "Sales-Call Checker",
     journeyStep: "Buy",
     description: "Flags over-promises on sales calls and gives students a written promise receipt.",
-    built: false,
+    built: true,
   },
   {
     slug: "teaching-assistant",
@@ -31,7 +31,7 @@ export const MODULES: ModuleInfo[] = [
     title: "AI Teaching Assistant",
     journeyStep: "Learn",
     description: "Answers doubts 24/7 from the course material, and hands off to an instructor when unsure.",
-    built: false,
+    built: true,
   },
   {
     slug: "mock-interviewer",
@@ -39,7 +39,7 @@ export const MODULES: ModuleInfo[] = [
     title: "AI Mock Interviewer",
     journeyStep: "Practise",
     description: "Unlimited interview practice with specific, rubric-based feedback between human mocks.",
-    built: false,
+    built: true,
   },
   {
     slug: "skill-gap",
@@ -47,7 +47,7 @@ export const MODULES: ModuleInfo[] = [
     title: "Skill-Gap Assessment",
     journeyStep: "Assess",
     description: "A 15-minute adaptive quiz that gives freshers and switchers a personal learning path.",
-    built: false,
+    built: true,
   },
   {
     slug: "review-intelligence",
@@ -55,7 +55,7 @@ export const MODULES: ModuleInfo[] = [
     title: "Review Intelligence",
     journeyStep: "Review",
     description: "Turns hundreds of reviews into weekly themes so the team can spot and fix issues fast.",
-    built: false,
+    built: true,
   },
   {
     slug: "evals",
@@ -63,7 +63,7 @@ export const MODULES: ModuleInfo[] = [
     title: "Evals & Metrics",
     journeyStep: null,
     description: "Automated evals for every module (correct, safe, grounded, handed off) plus pilot metrics.",
-    built: false,
+    built: true,
   },
 ];
 

@@ -30,10 +30,3 @@ test("Course Advisor: PM flow, placement question gets an honest hand-off", asyn
   await expect(lead).toContainText("Demo: no data is sent anywhere.");
   await expect(lead).toContainText("Is placement guaranteed?");
 });
-
-test("Home shows the journey strip and unbuilt tabs show Coming soon", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByTestId("journey-strip").getByRole("link")).toHaveCount(6);
-  await page.goto("/review-intelligence");
-  await expect(page.getByText("Coming soon")).toBeVisible();
-});

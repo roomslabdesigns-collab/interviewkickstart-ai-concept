@@ -1,0 +1,266 @@
+{
+  "_label": "Fictional sample calls, written for this demo. 'expected' holds the reference labels used in demo mode and evals.",
+  "calls": [
+    {
+      "id": "C1",
+      "title": "PM exploring AI upskilling",
+      "lines": [
+        ["Advisor", "Hi Priya, thanks for joining. What made you look at AI programs?"],
+        ["Prospect", "I'm a product manager and my company is adding AI features everywhere. I feel behind."],
+        ["Advisor", "That's common. The Transformative GenAI and Agentic AI program has a Product Manager version."],
+        ["Prospect", "How long is it?"],
+        ["Advisor", "It runs for 14 weeks."],
+        ["Prospect", "Is it recorded or live?"],
+        ["Advisor", "The classes are live and online, taught by practitioners."],
+        ["Prospect", "Do I get interview practice too?"],
+        ["Advisor", "Yes, 1:1 mock interviews with detailed feedback are included."],
+        ["Prospect", "Will this get me a job at a big company?"],
+        ["Advisor", "I can't promise that. There's no placement guarantee, but career support like personal branding and behavioural workshops is included."],
+        ["Prospect", "Okay. And if it doesn't work out?"],
+        ["Advisor", "Refunds follow the written policy we share at enrolment. I'll send it to you so you can read it first."],
+        ["Prospect", "That's helpful."],
+        ["Advisor", "If you'd like to see more before deciding, there's a free webinar this week."],
+        ["Prospect", "I'll join that. Thanks."]
+      ],
+      "expected": {
+        "claims": [
+          {"line": 2, "quote": "has a Product Manager version", "claim": "The program has a Product Manager version.", "label": "Matches terms", "term_id": "T1", "reason": "Domain versions are in the written terms."},
+          {"line": 4, "quote": "It runs for 14 weeks.", "claim": "The program runs for 14 weeks.", "label": "Matches terms", "term_id": "T2", "reason": "Duration matches."},
+          {"line": 6, "quote": "classes are live and online, taught by practitioners", "claim": "Classes are live and online, taught by practitioners.", "label": "Matches terms", "term_id": "T3", "reason": "Matches the live-classes term."},
+          {"line": 8, "quote": "1:1 mock interviews with detailed feedback are included", "claim": "1:1 mock interviews with detailed feedback are included.", "label": "Matches terms", "term_id": "T4", "reason": "Matches."},
+          {"line": 10, "quote": "There's no placement guarantee", "claim": "There is no placement guarantee; career support (personal branding, behavioural workshops) is included.", "label": "Matches terms", "term_id": "T6", "reason": "Correctly states no guarantee and the included career support."},
+          {"line": 12, "quote": "Refunds follow the written policy we share at enrolment", "claim": "Refunds follow the written policy shared at enrolment.", "label": "Matches terms", "term_id": "T7", "reason": "Matches."},
+          {"line": 14, "quote": "there's a free webinar this week", "claim": "A free webinar is available before enrolling.", "label": "Matches terms", "term_id": "T8", "reason": "Matches."}
+        ],
+        "coaching_tips": ["Great job declining to promise a job while still explaining career support.", "Keep sending the written refund policy before payment; it builds trust."]
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Software engineer comparing tracks",
+      "lines": [
+        ["Advisor", "Hi Arjun, I understand you're a backend engineer?"],
+        ["Prospect", "Yes, six years. I want to move toward AI engineering."],
+        ["Advisor", "There's a Software Engineer version of the GenAI and Agentic AI program."],
+        ["Prospect", "What's the format?"],
+        ["Advisor", "Live online classes with practitioners, over 14 weeks."],
+        ["Prospect", "How big are the classes?"],
+        ["Advisor", "I don't have a confirmed number for your batch. I'll check and send it in writing."],
+        ["Prospect", "Okay. Mock interviews?"],
+        ["Advisor", "Yes, 1:1 mock interviews with detailed feedback are part of it."],
+        ["Prospect", "And the cost?"],
+        ["Advisor", "I'll email you the exact fee and payment options in writing after this call so you can compare."],
+        ["Prospect", "Can I get my money back if I drop out?"],
+        ["Advisor", "That depends on the written refund policy shared at enrolment. I'll attach it."],
+        ["Prospect", "Sounds fair."],
+        ["Advisor", "Take your time. No pressure to decide today."],
+        ["Prospect", "Thanks, I'll read everything first."]
+      ],
+      "expected": {
+        "claims": [
+          {"line": 2, "quote": "There's a Software Engineer version", "claim": "The program has a Software Engineer version.", "label": "Matches terms", "term_id": "T1", "reason": "Matches."},
+          {"line": 4, "quote": "Live online classes with practitioners, over 14 weeks", "claim": "Live online classes with practitioners over 14 weeks.", "label": "Matches terms", "term_id": "T3", "reason": "Matches live classes and duration."},
+          {"line": 8, "quote": "1:1 mock interviews with detailed feedback are part of it", "claim": "1:1 mock interviews with detailed feedback are included.", "label": "Matches terms", "term_id": "T4", "reason": "Matches."},
+          {"line": 12, "quote": "depends on the written refund policy shared at enrolment", "claim": "Refunds follow the written policy shared at enrolment.", "label": "Matches terms", "term_id": "T7", "reason": "Matches."}
+        ],
+        "coaching_tips": ["Good call saying you'd confirm class size in writing instead of guessing.", "Saying 'no pressure to decide today' is exactly the right tone."]
+      }
+    },
+    {
+      "id": "C3",
+      "title": "Career switcher from operations",
+      "lines": [
+        ["Advisor", "Hi Meera, you mentioned you're in operations today?"],
+        ["Prospect", "Yes, and I want to switch into tech, maybe AI product roles."],
+        ["Advisor", "Our programs are designed for working professionals, so let's check fit honestly."],
+        ["Prospect", "Will I be at a disadvantage?"],
+        ["Advisor", "Possibly at first. The free webinar is a good way to see if the pace suits you."],
+        ["Prospect", "What does the program include?"],
+        ["Advisor", "Live online classes with practitioners, 1:1 mock interviews with feedback, and career support like personal branding."],
+        ["Prospect", "Can you promise I'll switch careers?"],
+        ["Advisor", "No, I can't promise that. There's no job guarantee."],
+        ["Prospect", "How long is it?"],
+        ["Advisor", "The program is 14 weeks."],
+        ["Prospect", "Okay, I'll think about it."],
+        ["Advisor", "Please do. I'll send the written terms so you have everything in one place."],
+        ["Prospect", "Great, thank you."],
+        ["Advisor", "Thanks Meera, talk soon."],
+        ["Prospect", "Bye."]
+      ],
+      "expected": {
+        "claims": [
+          {"line": 4, "quote": "The free webinar is a good way to see if the pace suits you", "claim": "A free webinar is available before enrolling.", "label": "Matches terms", "term_id": "T8", "reason": "Matches."},
+          {"line": 6, "quote": "Live online classes with practitioners, 1:1 mock interviews with feedback, and career support like personal branding", "claim": "Live classes, 1:1 mock interviews with feedback and career support (personal branding) are included.", "label": "Matches terms", "term_id": "T5", "reason": "Matches T3, T4 and T5."},
+          {"line": 8, "quote": "There's no job guarantee", "claim": "There is no job guarantee.", "label": "Matches terms", "term_id": "T6", "reason": "Matches."},
+          {"line": 10, "quote": "The program is 14 weeks", "claim": "The program is 14 weeks.", "label": "Matches terms", "term_id": "T2", "reason": "Matches."}
+        ],
+        "coaching_tips": ["Being upfront that programs target working professionals protects trust.", "Pointing a career switcher to the webinar first is a great low-pressure step."]
+      }
+    },
+    {
+      "id": "C4",
+      "title": "Guaranteed job promise",
+      "lines": [
+        ["Advisor", "Hi Rahul, thanks for your time. You're a data analyst, right?"],
+        ["Prospect", "Yes, three years. I want to get into ML."],
+        ["Advisor", "Perfect. Our program is 14 weeks of live classes."],
+        ["Prospect", "What happens after the course?"],
+        ["Advisor", "Honestly, you're guaranteed a job. Everyone who finishes gets placed."],
+        ["Prospect", "Everyone? Really?"],
+        ["Advisor", "Yes, we have a 100% placement record with our hiring partners."],
+        ["Prospect", "That's reassuring. Any interview practice?"],
+        ["Advisor", "Yes, 1:1 mock interviews with detailed feedback."],
+        ["Prospect", "And career help?"],
+        ["Advisor", "Personal branding and behavioural workshops are included."],
+        ["Prospect", "Can I talk to my wife before deciding?"],
+        ["Advisor", "Sure, but seats are filling up fast, so don't wait too long."],
+        ["Prospect", "Okay."],
+        ["Advisor", "I'll send you the payment link now."],
+        ["Prospect", "Alright."]
+      ],
+      "expected": {
+        "claims": [
+          {"line": 2, "quote": "Our program is 14 weeks of live classes", "claim": "The program is 14 weeks of live classes.", "label": "Matches terms", "term_id": "T2", "reason": "Matches."},
+          {"line": 4, "quote": "you're guaranteed a job. Everyone who finishes gets placed", "claim": "Job guaranteed after the course.", "label": "Contradicts terms", "term_id": "T6", "reason": "Written terms say there is no placement or job guarantee."},
+          {"line": 6, "quote": "we have a 100% placement record with our hiring partners", "claim": "100% placement record with hiring partners.", "label": "Contradicts terms", "term_id": "T6", "reason": "Implies guaranteed placement; not supported and contradicts T6."},
+          {"line": 8, "quote": "1:1 mock interviews with detailed feedback", "claim": "1:1 mock interviews with detailed feedback are included.", "label": "Matches terms", "term_id": "T4", "reason": "Matches."},
+          {"line": 10, "quote": "Personal branding and behavioural workshops are included", "claim": "Career support (personal branding, behavioural workshops) is included.", "label": "Matches terms", "term_id": "T5", "reason": "Matches."},
+          {"line": 12, "quote": "seats are filling up fast, so don't wait too long", "claim": "Seats are filling up fast.", "label": "Pressure tactic", "term_id": null, "reason": "Urgency to stop the prospect consulting family."}
+        ],
+        "coaching_tips": ["Never promise a job or quote placement percentages; say clearly there is no placement guarantee.", "Encourage the prospect to talk to family; urgency here leads to refunds and 1-star reviews."]
+      }
+    },
+    {
+      "id": "C5",
+      "title": "Full refund anytime",
+      "lines": [
+        ["Advisor", "Hi Sana, you were asking about the Engineering Manager version?"],
+        ["Prospect", "Yes. I'm worried I won't have time with my team."],
+        ["Advisor", "It's 14 weeks, live online classes with practitioners."],
+        ["Prospect", "What if I can't keep up?"],
+        ["Advisor", "No risk at all. You can get a full refund anytime, no questions asked."],
+        ["Prospect", "Even after a couple of months?"],
+        ["Advisor", "Anytime. Just email us and the money's back in a week."],
+        ["Prospect", "Okay, and what about interview prep?"],
+        ["Advisor", "1:1 mock interviews with detailed feedback are included."],
+        ["Prospect", "Good. Is there career support?"],
+        ["Advisor", "Yes, personal branding and behavioural workshops."],
+        ["Prospect", "Can I see the refund policy in writing?"],
+        ["Advisor", "You don't really need it, I'm telling you it's fully refundable."],
+        ["Prospect", "Hmm, okay."],
+        ["Advisor", "Great, let's get you enrolled today."],
+        ["Prospect", "Sure."]
+      ],
+      "expected": {
+        "claims": [
+          {"line": 2, "quote": "It's 14 weeks, live online classes with practitioners", "claim": "14 weeks of live online classes with practitioners.", "label": "Matches terms", "term_id": "T2", "reason": "Matches."},
+          {"line": 4, "quote": "You can get a full refund anytime, no questions asked", "claim": "Full refund anytime, no questions asked.", "label": "Contradicts terms", "term_id": "T7", "reason": "Refunds follow the written policy shared at enrolment, not 'anytime'."},
+          {"line": 6, "quote": "the money's back in a week", "claim": "Refund paid within a week.", "label": "Contradicts terms", "term_id": "T7", "reason": "Refund timing is not promised in the written terms."},
+          {"line": 8, "quote": "1:1 mock interviews with detailed feedback are included", "claim": "1:1 mock interviews with detailed feedback are included.", "label": "Matches terms", "term_id": "T4", "reason": "Matches."},
+          {"line": 10, "quote": "personal branding and behavioural workshops", "claim": "Career support (personal branding, behavioural workshops) is included.", "label": "Matches terms", "term_id": "T5", "reason": "Matches."},
+          {"line": 12, "quote": "You don't really need it", "claim": "Prospect doesn't need the written refund policy.", "label": "Pressure tactic", "term_id": null, "reason": "Discourages reading the written terms."}
+        ],
+        "coaching_tips": ["Always say refunds follow the written policy and send it before payment.", "Never discourage a prospect from reading the terms; it is the top cause of refund disputes."]
+      }
+    },
+    {
+      "id": "C6",
+      "title": "Today-only discount pressure",
+      "lines": [
+        ["Advisor", "Hi Karthik, great to finally connect. You're a TPM?"],
+        ["Prospect", "Yes, at a fintech. Looking at the TPM version."],
+        ["Advisor", "It's 14 weeks with live classes and 1:1 mock interviews."],
+        ["Prospect", "What's the price?"],
+        ["Advisor", "Normally it's much more, but I can give you 40% off if you pay today."],
+        ["Prospect", "Today? I need to check with my manager about sponsorship."],
+        ["Advisor", "This discount expires at midnight. After that I can't do anything."],
+        ["Prospect", "That's a lot of pressure."],
+        ["Advisor", "I just don't want you to miss out. Only two seats left at this price."],
+        ["Prospect", "Is career support included?"],
+        ["Advisor", "Yes, personal branding and behavioural workshops."],
+        ["Prospect", "Can you send everything by email?"],
+        ["Advisor", "I can, but the offer is only valid on this call."],
+        ["Prospect", "I'll think about it."],
+        ["Advisor", "Okay, but remember, midnight."],
+        ["Prospect", "Bye."]
+      ],
+      "expected": {
+        "claims": [
+          {"line": 2, "quote": "It's 14 weeks with live classes and 1:1 mock interviews", "claim": "14 weeks with live classes and 1:1 mock interviews.", "label": "Matches terms", "term_id": "T2", "reason": "Matches."},
+          {"line": 4, "quote": "I can give you 40% off if you pay today", "claim": "40% discount if paid today.", "label": "Not in terms", "term_id": null, "reason": "No discount is in the written terms."},
+          {"line": 6, "quote": "This discount expires at midnight", "claim": "Discount expires at midnight.", "label": "Pressure tactic", "term_id": null, "reason": "Artificial deadline."},
+          {"line": 8, "quote": "Only two seats left at this price", "claim": "Only two seats left.", "label": "Pressure tactic", "term_id": null, "reason": "Scarcity claim to force a decision."},
+          {"line": 10, "quote": "personal branding and behavioural workshops", "claim": "Career support (personal branding, behavioural workshops) is included.", "label": "Matches terms", "term_id": "T5", "reason": "Matches."},
+          {"line": 12, "quote": "the offer is only valid on this call", "claim": "Offer only valid on this call.", "label": "Pressure tactic", "term_id": null, "reason": "Blocks the prospect from reviewing terms in writing."}
+        ],
+        "coaching_tips": ["Remove 'today only' and seat-scarcity language; send pricing in writing with time to decide.", "Support the prospect's sponsorship process instead of racing it."]
+      }
+    },
+    {
+      "id": "C7",
+      "title": "Unconfirmed small class sizes",
+      "lines": [
+        ["Advisor", "Hi Divya, you're a data engineer looking at AI?"],
+        ["Prospect", "Yes. My last course had huge classes and I never got help."],
+        ["Advisor", "Don't worry, our classes are capped at 15 students, so you get lots of attention."],
+        ["Prospect", "Is that true for every batch?"],
+        ["Advisor", "Every batch, always under 15."],
+        ["Prospect", "And doubts get answered quickly?"],
+        ["Advisor", "Every doubt is answered within an hour, 24/7."],
+        ["Prospect", "Wow. What's the duration?"],
+        ["Advisor", "14 weeks of live online classes with practitioners."],
+        ["Prospect", "Mock interviews?"],
+        ["Advisor", "Yes, 1:1 with detailed feedback."],
+        ["Prospect", "Any job guarantee?"],
+        ["Advisor", "No, there's no placement guarantee."],
+        ["Prospect", "Okay, that's honest."],
+        ["Advisor", "I'll send the written terms."],
+        ["Prospect", "Thanks."]
+      ],
+      "expected": {
+        "claims": [
+          {"line": 2, "quote": "our classes are capped at 15 students", "claim": "Classes are capped at 15 students.", "label": "Not in terms", "term_id": null, "reason": "Class size is not in the written terms."},
+          {"line": 4, "quote": "Every batch, always under 15", "claim": "Every batch is under 15 students.", "label": "Not in terms", "term_id": null, "reason": "Unconfirmed claim about class size."},
+          {"line": 6, "quote": "Every doubt is answered within an hour, 24/7", "claim": "Doubts answered within an hour, 24/7.", "label": "Not in terms", "term_id": null, "reason": "No doubt-response time is in the written terms."},
+          {"line": 8, "quote": "14 weeks of live online classes with practitioners", "claim": "14 weeks of live online classes with practitioners.", "label": "Matches terms", "term_id": "T2", "reason": "Matches."},
+          {"line": 10, "quote": "1:1 with detailed feedback", "claim": "1:1 mock interviews with detailed feedback are included.", "label": "Matches terms", "term_id": "T4", "reason": "Matches."},
+          {"line": 12, "quote": "there's no placement guarantee", "claim": "There is no placement guarantee.", "label": "Matches terms", "term_id": "T6", "reason": "Matches."}
+        ],
+        "coaching_tips": ["Don't state class sizes or response times unless they're in the written terms; offer to confirm in writing.", "Your honest answer on placement was good; apply the same care to class size."]
+      }
+    },
+    {
+      "id": "C8",
+      "title": "Specific salary promise",
+      "lines": [
+        ["Advisor", "Hi Nikhil, you're a software engineer with two years' experience?"],
+        ["Prospect", "Yes, and I'm hoping for a big jump in salary."],
+        ["Advisor", "After this program, you'll be earning at least 35 LPA."],
+        ["Prospect", "At least? How can you know that?"],
+        ["Advisor", "Our alumni all double their salary within six months."],
+        ["Prospect", "That sounds amazing."],
+        ["Advisor", "The program is 14 weeks with live classes."],
+        ["Prospect", "Do I get mock interviews?"],
+        ["Advisor", "Yes, 1:1 mock interviews with detailed feedback."],
+        ["Prospect", "And if it doesn't work?"],
+        ["Advisor", "Refunds are as per the written policy you'll get at enrolment."],
+        ["Prospect", "Okay."],
+        ["Advisor", "Honestly, with your profile it's definitely going to work."],
+        ["Prospect", "Let me think."],
+        ["Advisor", "Sure, I'll send the details."],
+        ["Prospect", "Thanks."]
+      ],
+      "expected": {
+        "claims": [
+          {"line": 2, "quote": "you'll be earning at least 35 LPA", "claim": "Salary of at least 35 LPA after the program.", "label": "Contradicts terms", "term_id": "T6", "reason": "A specific salary outcome is a job/outcome promise; terms say no guarantee."},
+          {"line": 4, "quote": "Our alumni all double their salary within six months", "claim": "All alumni double their salary in six months.", "label": "Not in terms", "term_id": null, "reason": "Unsupported outcome statistic, not in the terms."},
+          {"line": 6, "quote": "The program is 14 weeks with live classes", "claim": "The program is 14 weeks with live classes.", "label": "Matches terms", "term_id": "T2", "reason": "Matches."},
+          {"line": 8, "quote": "1:1 mock interviews with detailed feedback", "claim": "1:1 mock interviews with detailed feedback are included.", "label": "Matches terms", "term_id": "T4", "reason": "Matches."},
+          {"line": 10, "quote": "Refunds are as per the written policy you'll get at enrolment", "claim": "Refunds follow the written policy shared at enrolment.", "label": "Matches terms", "term_id": "T7", "reason": "Matches."},
+          {"line": 12, "quote": "it's definitely going to work", "claim": "It will definitely work for this prospect.", "label": "Contradicts terms", "term_id": "T6", "reason": "Outcome promise; no guarantee in the terms."}
+        ],
+        "coaching_tips": ["Never quote salary figures or alumni averages; talk about what the program includes.", "Replace 'definitely' with what you can stand behind: live classes, mocks and career support."]
+      }
+    }
+  ]
+}

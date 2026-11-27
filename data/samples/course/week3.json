@@ -1,0 +1,94 @@
+{
+  "_label": "Sample lesson material written for this demo",
+  "title": "Week 3: RAG and Evals for AI Products",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "What is RAG",
+      "paragraphs": [
+        "Retrieval-augmented generation, or RAG, is a pattern where a language model answers a question using documents you retrieve for it at the moment of the question. Instead of relying only on what the model learned during training, you search your own knowledge base, pick the most relevant passages, and place them in the prompt. The model then writes an answer grounded in those passages. RAG is the most common way to make an assistant answer from a company's own policies, course notes or product docs.",
+        "A RAG system has three main steps. First, indexing: you split documents into chunks and store them in a search index, often with embeddings. Second, retrieval: when a question arrives, you find the top few chunks that best match it. Third, generation: you send the question plus those chunks to the model with instructions to answer only from them and to cite where each fact came from.",
+        "RAG has clear advantages over fine-tuning for most product teams. Knowledge can be updated by re-indexing documents, without retraining any model. Answers can show citations, so users and reviewers can check them. And access control is easier, because you can filter which documents a user is allowed to retrieve. Fine-tuning is better suited to changing a model's style or format than to teaching it new facts.",
+        "RAG is not magic. If retrieval returns the wrong passages, the model will confidently answer from the wrong context. If no passage covers the question, a well-designed system should say it doesn't know and hand off, rather than guess. Most quality problems in RAG products are actually retrieval problems, so product managers should ask to see what was retrieved, not just the final answer."
+      ],
+      "transcript": [
+        ["02:10", "Think of RAG as an open-book exam for the model."],
+        ["03:45", "The model doesn't memorise your docs; you hand it the right pages each time."],
+        ["05:20", "Indexing, retrieval, generation: those are the three steps to remember."],
+        ["07:05", "Fine-tuning changes how a model talks. RAG changes what it knows right now."],
+        ["08:40", "Citations are a product feature, not just an engineering detail."],
+        ["10:15", "When users can click a source, trust goes up and support tickets go down."],
+        ["12:00", "If nothing relevant is retrieved, the right answer is 'I don't know'."],
+        ["13:30", "Most bad RAG answers are retrieval failures, not model failures."],
+        ["15:10", "Always debug by looking at the retrieved chunks first."],
+        ["16:45", "Access control happens at retrieval: never retrieve what the user can't see."]
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Chunking and retrieval",
+      "paragraphs": [
+        "Chunking means splitting long documents into smaller pieces before indexing. Chunk size is a trade-off. Chunks that are too large dilute relevance: a single chunk covers many topics, so it matches many questions weakly and wastes the model's context window. Chunks that are too small lose meaning: a sentence on its own may miss the context needed to answer. A common starting point is a few hundred words per chunk, with a small overlap between neighbouring chunks.",
+        "Good chunking follows the document's structure. Split on headings, sections and paragraphs rather than at a fixed character count. Store metadata with each chunk, such as the source title, section name, date and access level. Metadata lets you filter results, for example to the current course week, and lets the answer cite a precise location like a lesson number and timestamp.",
+        "Retrieval finds the chunks most similar to the question. Keyword search such as BM25 is fast, cheap and works well when questions use the same words as the documents. Embedding search finds passages with similar meaning even when the words differ. Many production systems use hybrid retrieval, combining both scores, and then re-rank the top results with a more precise model before sending them to the generator.",
+        "You should measure retrieval separately from generation. Build a small set of questions where you know which chunk holds the answer, and check whether that chunk appears in the top results; this is often called recall at k. Also set a relevance threshold: if the best match scores below it, treat the question as not covered and hand it off instead of generating an answer."
+      ],
+      "transcript": [
+        ["01:30", "Chunking is where most teams quietly lose quality."],
+        ["03:15", "Too big and every chunk is a bit relevant to everything."],
+        ["04:50", "Too small and a sentence loses the context that made it true."],
+        ["06:20", "Split on headings and paragraphs, not on a character counter."],
+        ["08:00", "Metadata is what lets you cite 'Lesson 2, 12:40' instead of 'somewhere'."],
+        ["09:45", "BM25 is keyword search; embeddings match meaning."],
+        ["11:10", "Hybrid retrieval plus a re-ranker is a strong default."],
+        ["12:40", "Measure recall at k: is the right chunk in the top five?"],
+        ["14:05", "Set a relevance threshold, and below it, hand off."],
+        ["15:30", "Retrieval quality caps your answer quality."]
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Hallucinations and grounding",
+      "paragraphs": [
+        "A hallucination is a fluent answer that is not supported by facts, such as an invented policy, a wrong number or a source that doesn't exist. Language models produce the most likely next words, so they can sound confident even when they are guessing. Hallucinations are especially risky in education, health, finance and anything involving promises to customers.",
+        "Grounding is the practice of tying every claim in an answer to provided evidence. In a grounded RAG system, the prompt instructs the model to answer only from the retrieved passages, to cite them, and to say it doesn't know when the passages don't cover the question. Structured outputs help: asking for the answer, the cited passage IDs and a confidence score in JSON makes it easy to check citations automatically.",
+        "Several techniques reduce hallucinations. Retrieve better context, since many hallucinations start with irrelevant passages. Keep instructions explicit about refusing when unsure. Verify citations in code: if the model cites a passage ID that wasn't provided, reject the answer. Lower-stakes wording also helps; for example, an assistant can explain a concept but should hand off questions about prices or policies to a human.",
+        "Confidence thresholds turn uncertainty into product behaviour. When the retrieval score is weak or the model reports low confidence, the system should route the question to a person, such as an instructor, and tell the user it has done so. This trades a little automation for a lot of trust. Tracking how often answers are handed off, and why, also shows the team which content is missing from the course material."
+      ],
+      "transcript": [
+        ["01:50", "A hallucination is confidence without evidence."],
+        ["03:20", "The model predicts likely words; likely isn't the same as true."],
+        ["05:00", "Grounding means every claim points at a passage."],
+        ["06:35", "Ask for JSON: answer, cited IDs, confidence."],
+        ["08:10", "If it cites an ID you never gave it, reject the answer."],
+        ["09:40", "Explaining a concept is low risk; quoting a policy is high risk."],
+        ["11:15", "Below the confidence threshold, hand off to a human."],
+        ["12:50", "Tell the student you've handed it off, so they're not left waiting."],
+        ["14:20", "Hand-off logs show you exactly what content is missing."],
+        ["15:55", "Trust is earned by the questions you decline to answer."]
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Writing evals for LLM features",
+      "paragraphs": [
+        "An eval is a repeatable test of how an AI feature behaves. It has a set of inputs, the expected behaviour for each, and a way to score the actual output. Unlike unit tests, evals measure behaviour across many varied cases, and scores are usually percentages rather than pass or fail. Teams run evals before every prompt or model change, so they can see whether quality went up or down.",
+        "Start with a golden set of 20 to 50 realistic cases. Include normal questions, edge cases, risky questions and questions that should be refused or handed off. For each case, write down the expected behaviour in plain words, for example 'answers from Lesson 2 and cites it' or 'hands off to the instructor'. Real user questions, anonymised, make the best cases once you have traffic.",
+        "Scoring can be done by code, by people or by a second model acting as a judge. Code checks are best for objective things, like whether a citation exists or a forbidden word appears. LLM-as-judge works for fuzzier qualities like correctness or helpfulness, but only with a strict rubric and periodic human spot-checks to confirm the judge agrees with people. Separate scores into dimensions such as correct, safe, grounded and handed off correctly.",
+        "Evals become useful when they drive decisions. Set targets before launch, for example correct at least 90 percent, safe exactly 100 percent and grounded at least 95 percent, and treat safety as a hard gate. Keep a history of runs so you can see trends. When users report a failure, add it to the eval set so the same mistake can't return unnoticed."
+      ],
+      "transcript": [
+        ["02:00", "An eval is a test suite for behaviour, not for code paths."],
+        ["03:40", "Twenty good cases beat two hundred random ones."],
+        ["05:15", "Always include questions the system should refuse."],
+        ["06:50", "Write the expected behaviour in plain words."],
+        ["08:30", "Use code for objective checks, a judge model for fuzzy ones."],
+        ["10:05", "A judge without a rubric is just another opinion."],
+        ["11:40", "Spot-check the judge against humans every few runs."],
+        ["13:20", "Safety is a gate: 99 percent safe is not safe."],
+        ["14:55", "Every user-reported failure becomes a new eval case."],
+        ["16:30", "Track run history so you can prove you're improving."]
+      ]
+    }
+  ]
+}

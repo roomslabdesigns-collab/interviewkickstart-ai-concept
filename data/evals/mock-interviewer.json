@@ -1,0 +1,36 @@
+{
+  "_note": "Mock Interviewer eval set: sample answers with expected overall score ranges (1-5).",
+  "cases": [
+    {"id": "mi-01", "quality": "weak", "range": [1, 2.5], "setup": {"role": "Product Manager", "round": "Product sense", "level": "Mid"},
+     "turns": [
+      {"question": "How would you improve the experience of booking a mock interview on an upskilling platform?", "answer": "I would make the button bigger and add more colours so it looks nicer. Maybe also add AI."},
+      {"question": "Which user segment would you focus on first, and why?", "answer": "All users, because everyone books interviews."},
+      {"question": "How would you know this worked? Name one metric and one guardrail.", "answer": "If people like it more."}
+     ]},
+    {"id": "mi-02", "quality": "weak", "range": [1, 2.5], "setup": {"role": "Engineering Manager", "round": "Behavioural (STAR)", "level": "Mid"},
+     "turns": [
+      {"question": "Tell me about a time you disagreed with a stakeholder. What happened?", "answer": "We disagreed about a deadline and in the end it was fine, we shipped something."},
+      {"question": "What specifically did you do, versus the team?", "answer": "The team did most of it, I was there."},
+      {"question": "What was the measurable result?", "answer": "Not sure, it went okay."}
+     ]},
+    {"id": "mi-03", "quality": "average", "range": [2, 3.8], "setup": {"role": "Product Manager", "round": "Metrics / analytical", "level": "Mid"},
+     "turns": [
+      {"question": "Weekly active learners dropped 12% last week. How do you investigate?", "answer": "First I'd check whether tracking changed or a release broke logging. Then I'd segment the drop by platform and by new versus returning learners."},
+      {"question": "What would you check first to rule out a data problem?", "answer": "I'd compare raw event counts with last week and look at the release notes for analytics changes."},
+      {"question": "If the main metric rises but your guardrail worsens, what do you do?", "answer": "I'd probably pause and talk to the team about it."}
+     ]},
+    {"id": "mi-04", "quality": "strong", "range": [3.5, 5], "setup": {"role": "AI Product Manager", "round": "AI product design", "level": "Mid"},
+     "turns": [
+      {"question": "Design an AI feature that gives feedback on practice interview answers.", "answer": "The user is a working professional practising alone at night. Their pain is generic feedback they can't act on. I'd generate rubric-based feedback where every point quotes their own words and gives a stronger example sentence, so it's specific and actionable."},
+      {"question": "How would you evaluate quality before launch?", "answer": "I'd build an eval set of 50 real answers rated by expert interviewers, check the AI's scores land within one point of the human score at least 85% of the time, and require a verbatim quote in every feedback item, enforced in code."},
+      {"question": "What's the worst failure mode, and how do you guard against it?", "answer": "Confidently wrong, harsh feedback that discourages beginners. I'd keep encouraging framing, show a note that it complements human mocks, and monitor thumbs-down rate plus a weekly human review of low-rated sessions."}
+     ]},
+    {"id": "mi-05", "quality": "strong", "range": [3.5, 5], "setup": {"role": "Software Engineer (behavioural)", "round": "Behavioural (STAR)", "level": "Senior"},
+     "turns": [
+      {"question": "Tell me about a decision you made with incomplete data that turned out wrong. What did you do?", "answer": "At my last company I chose to migrate our search to a managed service before we had load data for peak season. During Black Friday, latency tripled. I owned the decision, rolled back within two hours using the feature flag I'd insisted on, and kept the old cluster warm."},
+      {"question": "What specifically did you do, versus the team?", "answer": "I made the call, wrote the rollback runbook, led the incident and wrote the postmortem. The team ran load tests afterwards that I scoped."},
+      {"question": "What was the measurable result?", "answer": "We were back to 180ms p95 in two hours, lost about 0.4% of searches that night, and the second migration a month later hit 120ms p95."},
+      {"question": "What would you do differently next time?", "answer": "I'd run a synthetic peak load test before any infrastructure migration and set an explicit rollback threshold up front. I now add both to every migration plan I review."}
+     ]}
+  ]
+}

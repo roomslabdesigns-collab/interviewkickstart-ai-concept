@@ -1,0 +1,48 @@
+{
+  "role": "AI/ML Engineer",
+  "program_id": "flagship-ml",
+  "program_version": null,
+  "areas": [
+    {"id": "ml", "name": "ML fundamentals", "target": 80, "topics": ["Bias-variance and regularisation", "Model selection and cross-validation", "Feature engineering", "Classical models in practice"]},
+    {"id": "dl", "name": "Deep learning", "target": 75, "topics": ["Backprop and optimisers", "Transformers and attention", "Fine-tuning vs prompting", "Training stability"]},
+    {"id": "llm", "name": "LLMs & RAG", "target": 80, "topics": ["Embeddings and retrieval", "Chunking strategies", "Grounding and citations", "Agents and tool use"]},
+    {"id": "evals", "name": "Evals & MLOps", "target": 75, "topics": ["Offline eval sets", "Monitoring drift", "CI for models", "Rollbacks and canaries"]},
+    {"id": "data", "name": "Data handling", "target": 75, "topics": ["Data leakage", "Labelling quality", "Imbalanced data", "Data versioning"]},
+    {"id": "design", "name": "ML system design", "target": 75, "topics": ["Latency vs quality trade-offs", "Caching and batching", "Serving architecture", "Cost estimation"]}
+  ],
+  "questions": [
+    {"id": "ml-ml1", "area": "ml", "difficulty": 1, "q": "Training accuracy is high, test accuracy is low. This is…", "options": ["Underfitting", "Overfitting", "Data drift", "Label noise only"], "a": 1},
+    {"id": "ml-ml2", "area": "ml", "difficulty": 2, "q": "What does L2 regularisation do?", "options": ["Adds more features", "Penalises large weights", "Speeds up inference", "Removes outliers"], "a": 1},
+    {"id": "ml-ml3", "area": "ml", "difficulty": 3, "q": "Why use stratified k-fold on an imbalanced dataset?", "options": ["It's faster", "Each fold keeps the class ratio", "It removes the minority class", "It avoids normalisation"], "a": 1},
+    {"id": "ml-dl1", "area": "dl", "difficulty": 1, "q": "What does an optimiser like Adam do?", "options": ["Loads data", "Updates weights from gradients", "Tokenises text", "Evaluates the model"], "a": 1},
+    {"id": "ml-dl2", "area": "dl", "difficulty": 2, "q": "What lets a transformer relate distant tokens?", "options": ["Pooling", "Self-attention", "Dropout", "Batch norm"], "a": 1},
+    {"id": "ml-dl3", "area": "dl", "difficulty": 3, "q": "Loss suddenly becomes NaN mid-training. A likely first fix?", "options": ["Increase learning rate", "Lower learning rate / clip gradients", "Add more layers", "Remove validation"], "a": 1},
+    {"id": "ml-l1", "area": "llm", "difficulty": 1, "q": "An embedding is…", "options": ["A compressed image", "A vector representing meaning", "A prompt template", "A database index type only"], "a": 1},
+    {"id": "ml-l2", "area": "llm", "difficulty": 2, "q": "Chunks that are too large in RAG usually cause…", "options": ["Better precision", "Diluted retrieval and wasted context", "Faster indexing only", "No effect"], "a": 1},
+    {"id": "ml-l3", "area": "llm", "difficulty": 3, "q": "Best way to reduce hallucination in a RAG answer?", "options": ["Higher temperature", "Require citations and refuse when retrieval is weak", "Longer system prompt only", "Bigger chunks"], "a": 1},
+    {"id": "ml-e1", "area": "evals", "difficulty": 1, "q": "Why keep a held-out test set?", "options": ["To train faster", "To estimate real-world performance", "To store backups", "To tune the UI"], "a": 1},
+    {"id": "ml-e2", "area": "evals", "difficulty": 2, "q": "Production inputs shift away from training data. This is…", "options": ["Overfitting", "Data drift", "Label leakage", "Quantisation"], "a": 1},
+    {"id": "ml-e3", "area": "evals", "difficulty": 3, "q": "Safest way to ship a new model version?", "options": ["Replace everywhere at once", "Canary release with eval gates and rollback", "Ship on Friday night", "Skip evals if offline metrics improved"], "a": 1},
+    {"id": "ml-d1", "area": "data", "difficulty": 1, "q": "Data leakage means…", "options": ["Data was stolen", "Info from the target leaks into features", "Missing values", "Slow pipelines"], "a": 1},
+    {"id": "ml-d2", "area": "data", "difficulty": 2, "q": "With 1% positives, which metric is more informative than accuracy?", "options": ["Accuracy", "Precision/recall or PR-AUC", "MSE", "Training loss"], "a": 1},
+    {"id": "ml-d3", "area": "data", "difficulty": 3, "q": "Two labellers often disagree. Best next step?", "options": ["Average their labels blindly", "Clarify guidelines and measure agreement", "Drop the dataset", "Use only one labeller forever"], "a": 1},
+    {"id": "ml-s1", "area": "design", "difficulty": 1, "q": "Caching frequent model responses mainly improves…", "options": ["Accuracy", "Latency and cost", "Fairness", "Training speed"], "a": 1},
+    {"id": "ml-s2", "area": "design", "difficulty": 2, "q": "Batching inference requests trades…", "options": ["Accuracy for cost", "Some latency for throughput", "Security for speed", "Nothing"], "a": 1},
+    {"id": "ml-s3", "area": "design", "difficulty": 3, "q": "A chat feature needs p95 < 1s but the best model takes 3s. Reasonable design?", "options": ["Accept 3s", "Stream tokens and route simple queries to a smaller model", "Remove the feature", "Run it offline"], "a": 1}
+  ],
+  "self_rating": [
+    {"id": "ml-sr1", "prompt": "How confident are you in these areas today?", "areas": ["ml", "dl", "llm"]},
+    {"id": "ml-sr2", "prompt": "And in these?", "areas": ["evals", "data", "design"]}
+  ],
+  "scenario": {
+    "id": "ml-sc",
+    "area": "llm",
+    "prompt": "A RAG assistant over course notes sometimes answers questions the notes don't cover. In a few sentences, how would you detect and fix this?",
+    "rubric": [
+      {"criterion": "Measures retrieval quality (relevance scores, recall)", "points": 30, "keywords": ["retrieval", "relevance", "score", "recall", "similarity"]},
+      {"criterion": "Adds a threshold or abstain / hand-off path", "points": 30, "keywords": ["threshold", "abstain", "hand off", "handoff", "refuse", "fallback"]},
+      {"criterion": "Requires grounding / citations", "points": 20, "keywords": ["citation", "cite", "grounded", "source"]},
+      {"criterion": "Builds an eval set with unanswerable questions", "points": 20, "keywords": ["eval", "test set", "unanswerable", "out of scope"]}
+    ]
+  }
+}

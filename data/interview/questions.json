@@ -1,0 +1,41 @@
+{
+  "_label": "Practice questions written for this demo.",
+  "rounds": {
+    "Product sense": {
+      "rubric": ["User empathy", "Problem framing", "Solution quality", "Prioritisation", "Metrics"],
+      "questions": {
+        "Entry": {"q": "Design a feature to help first-time learners stay motivated in an online course.", "hint": "Start by picking one user segment and their biggest pain point.", "seconds": 300},
+        "Mid": {"q": "How would you improve the experience of booking a mock interview on an upskilling platform?", "hint": "Walk through the current journey step by step and find where people drop off.", "seconds": 360},
+        "Senior": {"q": "Our completion rate drops sharply after week 4. What product would you build to fix it, and how would you decide what to build first?", "hint": "Segment who drops off and why before proposing solutions.", "seconds": 420}
+      },
+      "followups": ["Which user segment would you focus on first, and why?", "How would you know this worked? Name one metric and one guardrail.", "What would you cut if you had half the time?"]
+    },
+    "Metrics / analytical": {
+      "rubric": ["Metric choice", "Structure", "Diagnosis", "Trade-offs", "Communication"],
+      "questions": {
+        "Entry": {"q": "What metrics would you track for a free webinar sign-up page?", "hint": "Think funnel: visit, start, submit, attend.", "seconds": 300},
+        "Mid": {"q": "Weekly active learners dropped 12% last week. How do you investigate?", "hint": "Check data issues first, then segment by platform, cohort and region.", "seconds": 360},
+        "Senior": {"q": "Design the success metrics and A/B test for an AI course advisor on the website.", "hint": "Pick a north-star metric, a guardrail, and a decision rule.", "seconds": 420}
+      },
+      "followups": ["What would you check first to rule out a data problem?", "How would you size the test, and how long would it run?", "If the main metric rises but your guardrail worsens, what do you do?"]
+    },
+    "AI product design": {
+      "rubric": ["User problem", "Model approach", "Evals & quality", "Risks & guardrails", "Metrics"],
+      "questions": {
+        "Entry": {"q": "Design an AI assistant that answers students' questions about course material.", "hint": "Where do answers come from, and what happens when the AI isn't sure?", "seconds": 300},
+        "Mid": {"q": "Design an AI feature that gives feedback on practice interview answers.", "hint": "Think about how to make feedback specific, and how you'd evaluate it.", "seconds": 360},
+        "Senior": {"q": "Design an AI system that reviews sales calls to prevent over-promising. How do you launch it safely?", "hint": "Cover evals, false positives, human review and stakeholder buy-in.", "seconds": 420}
+      },
+      "followups": ["How would you evaluate quality before launch?", "What's the worst failure mode, and how do you guard against it?", "How would you handle cost and latency at scale?"]
+    },
+    "Behavioural (STAR)": {
+      "rubric": ["STAR structure", "Ownership", "Impact", "Reflection"],
+      "questions": {
+        "Entry": {"q": "Tell me about a time you learned a new skill quickly to get something done.", "hint": "Situation, Task, Action, Result: keep each part short.", "seconds": 240},
+        "Mid": {"q": "Tell me about a time you disagreed with a stakeholder. What happened?", "hint": "Focus on what YOU did and the outcome.", "seconds": 300},
+        "Senior": {"q": "Tell me about a decision you made with incomplete data that turned out wrong. What did you do?", "hint": "Spend real time on what you learned and changed afterwards.", "seconds": 360}
+      },
+      "followups": ["What specifically did you do, versus the team?", "What was the measurable result?", "What would you do differently next time?"]
+    }
+  }
+}

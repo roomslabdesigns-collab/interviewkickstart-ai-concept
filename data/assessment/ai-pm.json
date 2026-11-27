@@ -1,0 +1,48 @@
+{
+  "role": "AI Product Manager",
+  "program_id": "genai-agentic-interview-lab",
+  "program_version": "Product Managers",
+  "areas": [
+    {"id": "product", "name": "Product sense", "target": 80, "topics": ["User problem framing and JTBD", "Writing a crisp PRD for an AI feature", "Designing for model uncertainty in UX", "Case practice: AI product teardown"]},
+    {"id": "metrics", "name": "Metrics & A/B testing", "target": 75, "topics": ["North-star and guardrail metrics", "A/B test design and sample size", "Reading results: significance and novelty effects", "Diagnosing a metric drop"]},
+    {"id": "llm", "name": "LLM basics", "target": 75, "topics": ["Tokens, context windows and cost", "Prompting and structured outputs", "RAG: retrieval, chunking, grounding", "Hallucinations and how to reduce them"]},
+    {"id": "evals", "name": "Evals", "target": 80, "topics": ["Building a golden eval set", "LLM-as-judge rubrics", "Offline vs online evaluation", "Release gates based on evals"]},
+    {"id": "prioritisation", "name": "Prioritisation", "target": 75, "topics": ["RICE and opportunity sizing", "Build vs buy for AI features", "Sequencing an MVP", "Saying no with data"]},
+    {"id": "stakeholders", "name": "Stakeholder communication", "target": 75, "topics": ["Explaining AI risk to leaders", "Working with ML engineers", "Writing launch updates", "Handling disagreement"]}
+  ],
+  "questions": [
+    {"id": "pm-p1", "area": "product", "difficulty": 1, "q": "What should come first when defining a new AI feature?", "options": ["Picking the model", "Understanding the user problem", "Designing the UI", "Setting the price"], "a": 1},
+    {"id": "pm-p2", "area": "product", "difficulty": 2, "q": "An AI summary feature is sometimes wrong. Which UX choice best fits?", "options": ["Hide that it's AI", "Show sources and let users edit", "Remove the feature", "Only show it to admins"], "a": 1},
+    {"id": "pm-p3", "area": "product", "difficulty": 3, "q": "Users love an AI draft feature but few send the drafts. What's the best next step?", "options": ["Make drafts longer", "Interview users and inspect where drafts get abandoned", "Switch to a bigger model", "Add more templates"], "a": 1},
+    {"id": "pm-m1", "area": "metrics", "difficulty": 1, "q": "What is a guardrail metric?", "options": ["The main metric you want to grow", "A metric you watch so it doesn't get worse", "A vanity metric", "A cost metric only"], "a": 1},
+    {"id": "pm-m2", "area": "metrics", "difficulty": 2, "q": "Your A/B test shows +3% clicks with p = 0.30. What do you conclude?", "options": ["Ship it", "The result is not statistically significant", "The test failed", "Clicks dropped"], "a": 1},
+    {"id": "pm-m3", "area": "metrics", "difficulty": 3, "q": "A new AI feature lifts week-1 engagement but it fades by week 4. Most likely?", "options": ["Novelty effect", "Seasonality only", "A tracking bug for sure", "Sample ratio mismatch"], "a": 0},
+    {"id": "pm-l1", "area": "llm", "difficulty": 1, "q": "Roughly what is a token?", "options": ["A full sentence", "A piece of a word that the model reads", "An API key", "A user session"], "a": 1},
+    {"id": "pm-l2", "area": "llm", "difficulty": 2, "q": "What does RAG mainly help with?", "options": ["Training a model from scratch", "Answering from your own up-to-date documents", "Making responses shorter", "Reducing UI latency"], "a": 1},
+    {"id": "pm-l3", "area": "llm", "difficulty": 3, "q": "Your RAG bot gives confident wrong answers when no document matches. Best fix?", "options": ["Raise temperature", "Add a relevance threshold and hand off when retrieval is weak", "Use longer prompts", "Remove citations"], "a": 1},
+    {"id": "pm-e1", "area": "evals", "difficulty": 1, "q": "What is an eval set?", "options": ["A list of test inputs with expected behaviour", "A pricing sheet", "A user survey", "A model's training data"], "a": 0},
+    {"id": "pm-e2", "area": "evals", "difficulty": 2, "q": "When is LLM-as-judge most reliable?", "options": ["With no rubric", "With a clear, specific rubric and spot-checks by humans", "When the judge is the same prompt", "Never"], "a": 1},
+    {"id": "pm-e3", "area": "evals", "difficulty": 3, "q": "Your eval score rises but users complain more. What's most likely?", "options": ["Users are wrong", "The eval set doesn't reflect real traffic", "The model got worse at math", "Latency improved"], "a": 1},
+    {"id": "pm-r1", "area": "prioritisation", "difficulty": 1, "q": "In RICE, what does the 'C' stand for?", "options": ["Cost", "Confidence", "Customers", "Complexity"], "a": 1},
+    {"id": "pm-r2", "area": "prioritisation", "difficulty": 2, "q": "Two AI features have equal impact. One needs 2 weeks, one needs 3 months. Usually you…", "options": ["Do the 3-month one first", "Do the 2-week one first to learn faster", "Do neither", "Do both in parallel always"], "a": 1},
+    {"id": "pm-r3", "area": "prioritisation", "difficulty": 3, "q": "A vendor API solves 80% of a use case today; building in-house takes 6 months. Best default?", "options": ["Always build", "Buy now, measure, revisit build if it becomes core", "Wait a year", "Build and buy both"], "a": 1},
+    {"id": "pm-s1", "area": "stakeholders", "difficulty": 1, "q": "Best way to share an AI feature's limits with leadership?", "options": ["Avoid mentioning them", "State them clearly with examples and mitigations", "Only mention them after launch", "Let engineering explain"], "a": 1},
+    {"id": "pm-s2", "area": "stakeholders", "difficulty": 2, "q": "Legal worries the chatbot may give wrong advice. Your first move?", "options": ["Ignore it", "Agree guardrails and an eval for risky topics together", "Delay launch indefinitely", "Escalate to the CEO"], "a": 1},
+    {"id": "pm-s3", "area": "stakeholders", "difficulty": 3, "q": "Sales wants the AI to promise outcomes to close deals. You…", "options": ["Agree to boost revenue", "Explain the refund and trust risk with data and offer an honest alternative", "Let sales decide", "Turn off the AI"], "a": 1}
+  ],
+  "self_rating": [
+    {"id": "pm-sr1", "prompt": "How confident are you in these areas today?", "areas": ["product", "metrics", "llm"]},
+    {"id": "pm-sr2", "prompt": "And in these?", "areas": ["evals", "prioritisation", "stakeholders"]}
+  ],
+  "scenario": {
+    "id": "pm-sc",
+    "area": "evals",
+    "prompt": "You're launching an AI course advisor on a website. It must never quote prices or promise jobs. In a few sentences: how would you decide it's safe and good enough to launch, and what would you measure after launch?",
+    "rubric": [
+      {"criterion": "Defines an eval set including risky questions (price, refund, placement)", "points": 30, "keywords": ["eval", "test set", "test cases", "golden", "risky", "price", "refund", "placement"]},
+      {"criterion": "Sets a clear launch bar (e.g. 100% safe, accuracy threshold)", "points": 25, "keywords": ["threshold", "100%", "bar", "target", "pass rate", "launch criteria"]},
+      {"criterion": "Names a north-star metric and at least one guardrail metric", "points": 25, "keywords": ["metric", "conversion", "leads", "guardrail", "complaints", "refund rate"]},
+      {"criterion": "Plans a controlled rollout or A/B test and human review", "points": 20, "keywords": ["a/b", "ab test", "rollout", "pilot", "human", "review", "monitor"]}
+    ]
+  }
+}

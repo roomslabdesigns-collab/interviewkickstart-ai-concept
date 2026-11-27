@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -50,6 +50,18 @@ export function TopNav() {
               </li>
             );
           })}
+          <li className="xl:ml-auto">
+            <Link
+              href="/about"
+              onClick={() => setOpen(false)}
+              aria-current={pathname === "/about" ? "page" : undefined}
+              className={`flex whitespace-nowrap border-b-2 px-2 py-3 text-sm font-medium xl:px-3 ${
+                pathname === "/about" ? "border-accent text-accent-dark" : "border-transparent text-muted hover:text-ink-dark"
+              }`}
+            >
+              About
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

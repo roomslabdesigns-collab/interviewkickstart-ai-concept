@@ -1,0 +1,48 @@
+{
+  "role": "Data Engineer",
+  "program_id": "genai-agentic-interview-lab",
+  "program_version": "Data Engineers",
+  "areas": [
+    {"id": "sql", "name": "SQL & modelling", "target": 80, "topics": ["Window functions", "Star schemas", "Query optimisation", "Slowly changing dimensions"]},
+    {"id": "pipelines", "name": "Batch pipelines", "target": 75, "topics": ["Idempotent jobs", "Orchestration and retries", "Backfills", "Incremental loads"]},
+    {"id": "streaming", "name": "Streaming", "target": 70, "topics": ["Event time vs processing time", "Exactly-once semantics", "Windowing", "Late data"]},
+    {"id": "quality", "name": "Data quality", "target": 75, "topics": ["Data contracts", "Validation tests", "Anomaly alerts", "Lineage"]},
+    {"id": "cloud", "name": "Cloud warehouses", "target": 70, "topics": ["Partitioning and clustering", "Cost controls", "Access control", "Lakehouse formats"]},
+    {"id": "aidata", "name": "Data for AI", "target": 70, "topics": ["Preparing documents for RAG", "Chunking and metadata", "Embedding pipelines", "Eval datasets"]}
+  ],
+  "questions": [
+    {"id": "de-q1", "area": "sql", "difficulty": 1, "q": "Which clause filters rows after aggregation?", "options": ["WHERE", "HAVING", "ORDER BY", "LIMIT"], "a": 1},
+    {"id": "de-q2", "area": "sql", "difficulty": 2, "q": "To rank rows within each group, use…", "options": ["GROUP BY only", "A window function like ROW_NUMBER() OVER (PARTITION BY …)", "DISTINCT", "UNION"], "a": 1},
+    {"id": "de-q3", "area": "sql", "difficulty": 3, "q": "Keeping history when a customer's address changes is…", "options": ["SCD Type 2", "A materialised view", "A full refresh", "Denormalisation"], "a": 0},
+    {"id": "de-p1", "area": "pipelines", "difficulty": 1, "q": "An idempotent job…", "options": ["Runs once only", "Gives the same result if re-run", "Never fails", "Is always streaming"], "a": 1},
+    {"id": "de-p2", "area": "pipelines", "difficulty": 2, "q": "Loading only new rows since the last run is…", "options": ["Full load", "Incremental load", "Backfill", "Snapshot"], "a": 1},
+    {"id": "de-p3", "area": "pipelines", "difficulty": 3, "q": "A daily job failed for 3 days. Safest recovery?", "options": ["Skip those days", "Backfill each day idempotently, then resume", "Run once with today's date", "Delete the table"], "a": 1},
+    {"id": "de-s1", "area": "streaming", "difficulty": 1, "q": "Kafka is mainly…", "options": ["A data warehouse", "A distributed event log", "A BI tool", "A file format"], "a": 1},
+    {"id": "de-s2", "area": "streaming", "difficulty": 2, "q": "Event time is…", "options": ["When the system processed the event", "When the event actually happened", "The job's start time", "The query time"], "a": 1},
+    {"id": "de-s3", "area": "streaming", "difficulty": 3, "q": "Handling events that arrive late for a window uses…", "options": ["Watermarks and allowed lateness", "Bigger partitions", "Dropping all late data always", "Batch only"], "a": 0},
+    {"id": "de-d1", "area": "quality", "difficulty": 1, "q": "A null check on a key column is a…", "options": ["Data quality test", "Performance test", "Security control", "Schema migration"], "a": 0},
+    {"id": "de-d2", "area": "quality", "difficulty": 2, "q": "A data contract defines…", "options": ["Salaries", "Agreed schema and guarantees between producer and consumer", "Cloud pricing", "Dashboard colours"], "a": 1},
+    {"id": "de-d3", "area": "quality", "difficulty": 3, "q": "Row counts drop 40% overnight with no errors. First step?", "options": ["Ignore", "Check upstream source and lineage, alert owners", "Rerun blindly", "Delete yesterday's data"], "a": 1},
+    {"id": "de-c1", "area": "cloud", "difficulty": 1, "q": "Partitioning a large table by date mainly helps…", "options": ["Prune scans and cut cost", "Add columns", "Encrypt data", "Remove duplicates"], "a": 0},
+    {"id": "de-c2", "area": "cloud", "difficulty": 2, "q": "Best way to control warehouse spend?", "options": ["No limits", "Budgets, quotas and monitoring expensive queries", "Delete old data weekly", "Use one giant cluster always"], "a": 1},
+    {"id": "de-c3", "area": "cloud", "difficulty": 3, "q": "Open table formats like Iceberg/Delta add…", "options": ["ACID transactions and time travel on the lake", "Only compression", "BI dashboards", "Streaming ingestion only"], "a": 0},
+    {"id": "de-a1", "area": "aidata", "difficulty": 1, "q": "Before RAG, documents are usually split into…", "options": ["Tables", "Chunks", "Images", "Partitions only"], "a": 1},
+    {"id": "de-a2", "area": "aidata", "difficulty": 2, "q": "Why store metadata (source, date) with each chunk?", "options": ["For filtering and citations", "To slow queries", "It's required by SQL", "No reason"], "a": 0},
+    {"id": "de-a3", "area": "aidata", "difficulty": 3, "q": "Source docs update daily. Keep embeddings fresh by…", "options": ["Re-embedding everything hourly", "Incrementally re-embedding changed docs", "Never updating", "Manual uploads"], "a": 1}
+  ],
+  "self_rating": [
+    {"id": "de-sr1", "prompt": "How confident are you in these areas today?", "areas": ["sql", "pipelines", "streaming"]},
+    {"id": "de-sr2", "prompt": "And in these?", "areas": ["quality", "cloud", "aidata"]}
+  ],
+  "scenario": {
+    "id": "de-sc",
+    "area": "aidata",
+    "prompt": "Your team wants an AI assistant that answers questions from 10,000 internal PDFs that change weekly. In a few sentences, how would you build the data side?",
+    "rubric": [
+      {"criterion": "Extraction and chunking with metadata", "points": 30, "keywords": ["chunk", "metadata", "extract", "parse"]},
+      {"criterion": "Incremental updates for changed documents", "points": 25, "keywords": ["incremental", "changed", "weekly", "refresh", "update"]},
+      {"criterion": "Embedding pipeline and index/vector store", "points": 25, "keywords": ["embedding", "vector", "index"]},
+      {"criterion": "Quality checks and access control", "points": 20, "keywords": ["quality", "test", "access", "permission", "validate"]}
+    ]
+  }
+}

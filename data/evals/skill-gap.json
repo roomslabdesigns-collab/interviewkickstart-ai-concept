@@ -1,0 +1,10 @@
+{
+  "_note": "Skill-Gap eval set: answer patterns per area ([round1, round2] correct?), self-ratings and scenario score, with expected strongest and weakest areas.",
+  "cases": [
+    {"id": "sg-01", "role": "ai-pm", "correct": {"product": [true, true], "metrics": [true, true], "llm": [false, false], "evals": [false, true], "prioritisation": [true, false], "stakeholders": [false, false]}, "self": {"product": 4, "metrics": 4, "llm": 2, "evals": 3, "prioritisation": 3, "stakeholders": 3}, "scenario": 40, "strongest": ["product", "metrics"], "weakest": "llm"},
+    {"id": "sg-02", "role": "ai-pm", "correct": {"product": [false, false], "metrics": [true, false], "llm": [true, true], "evals": [true, true], "prioritisation": [true, false], "stakeholders": [true, false]}, "self": {"product": 2, "metrics": 3, "llm": 5, "evals": 4, "prioritisation": 3, "stakeholders": 3}, "scenario": 90, "strongest": ["llm", "evals"], "weakest": "product"},
+    {"id": "sg-03", "role": "ai-ml-engineer", "correct": {"ml": [true, true], "dl": [true, false], "llm": [false, false], "evals": [true, false], "data": [true, true], "design": [false, true]}, "self": {"ml": 5, "dl": 3, "llm": 1, "evals": 3, "data": 4, "design": 3}, "scenario": 25, "strongest": ["ml", "data"], "weakest": "llm"},
+    {"id": "sg-04", "role": "swe-ai", "correct": {"dsa": [true, true], "design": [true, true], "llmapi": [true, false], "rag": [false, false], "testing": [true, false], "safety": [false, true]}, "self": {"dsa": 5, "design": 4, "llmapi": 3, "rag": 1, "testing": 3, "safety": 2}, "scenario": 50, "strongest": ["dsa", "design"], "weakest": "rag"},
+    {"id": "sg-05", "role": "data-engineer", "correct": {"sql": [true, true], "pipelines": [true, true], "streaming": [false, false], "quality": [true, false], "cloud": [true, false], "aidata": [false, true]}, "self": {"sql": 5, "pipelines": 4, "streaming": 1, "quality": 3, "cloud": 3, "aidata": 2}, "scenario": 60, "strongest": ["sql", "pipelines"], "weakest": "streaming"}
+  ]
+}

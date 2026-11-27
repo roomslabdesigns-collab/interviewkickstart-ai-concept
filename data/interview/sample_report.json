@@ -1,0 +1,19 @@
+{
+  "_label": "Sample report written for this demo (shown when the AI is not connected).",
+  "setup": {"role": "Product Manager", "round": "Product sense", "level": "Entry"},
+  "turns": [
+    {"question": "Design a feature to help first-time learners stay motivated in an online course.", "answer": "I'd focus on working professionals who just enrolled, because they drop off when work gets busy. I'd add a weekly study plan that adapts to their calendar and a streak that counts weeks, not days, so one busy day doesn't break it."},
+    {"question": "Which user segment would you focus on first, and why?", "answer": "People in their first month, since most drop-off happens before week 4 and they haven't built a habit yet."},
+    {"question": "How would you know this worked? Name one metric and one guardrail.", "answer": "Week-4 active rate as the main metric. Guardrail would be notification opt-outs, so we don't annoy people."}
+  ],
+  "feedback": {
+    "items": [
+      {"name": "User empathy", "score": 4, "quote": "a streak that counts weeks, not days", "went_well": "You designed around a real constraint of busy professionals.", "improve": "Show how you learned this: mention a quick interview or data point about why learners skip weeks.", "stronger_example": "In 5 user calls, 4 learners said one missed day made them feel they'd 'failed' the streak."},
+      {"name": "Problem framing", "score": 3, "quote": "they drop off when work gets busy", "went_well": "You named a clear cause of drop-off.", "improve": "Size the problem before solving it: how many learners and how much drop-off.", "stronger_example": "About 40% of new learners go inactive before week 4, mostly during busy work weeks."},
+      {"name": "Solution quality", "score": 4, "quote": "a weekly study plan that adapts to their calendar", "went_well": "The solution fits the user's real schedule.", "improve": "Add one alternative you considered and why you rejected it.", "stronger_example": "I considered peer study groups, but scheduling across time zones adds friction for week one."},
+      {"name": "Prioritisation", "score": 3, "quote": "People in their first month, since most drop-off happens before week 4", "went_well": "Clear reason for picking the first segment.", "improve": "Say what you'd build first versus later for that segment.", "stronger_example": "V1 is the adaptive plan only; streaks come in V2 once we see plan adoption."},
+      {"name": "Metrics", "score": 4, "quote": "Week-4 active rate as the main metric", "went_well": "Good north-star tied to the problem, with a sensible guardrail.", "improve": "Add how you'd test it, for example a 50/50 experiment with a decision rule.", "stronger_example": "We'd run a 4-week A/B test and ship if week-4 active rate rises 5% without more opt-outs."}
+    ],
+    "top3": ["Size the problem with a number before proposing a solution.", "Mention one alternative you rejected and why.", "Close with how you'd test the idea and the decision rule."]
+  }
+}

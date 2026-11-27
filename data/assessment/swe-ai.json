@@ -1,0 +1,48 @@
+{
+  "role": "Software Engineer (AI-enabled)",
+  "program_id": "agentic-ai-career-accelerator",
+  "program_version": null,
+  "areas": [
+    {"id": "dsa", "name": "Coding & DSA", "target": 80, "topics": ["Hash maps and two pointers", "Graphs and BFS/DFS", "Dynamic programming patterns", "Timed interview practice"]},
+    {"id": "design", "name": "System design", "target": 75, "topics": ["Scaling reads and writes", "Queues and async work", "Caching strategies", "Designing an LLM-backed service"]},
+    {"id": "llmapi", "name": "LLM APIs", "target": 75, "topics": ["Structured outputs and validation", "Streaming responses", "Retries and rate limits", "Prompt versioning"]},
+    {"id": "rag", "name": "RAG & agents", "target": 75, "topics": ["Retrieval pipelines", "Tool calling", "Agent loops and limits", "Citations and grounding"]},
+    {"id": "testing", "name": "Testing & evals", "target": 75, "topics": ["Unit tests around LLM code", "Eval harnesses", "Regression gates in CI", "Judge rubrics"]},
+    {"id": "safety", "name": "Security & cost", "target": 70, "topics": ["Prompt injection", "Keeping keys server-side", "Token cost estimation", "PII handling"]}
+  ],
+  "questions": [
+    {"id": "sw-a1", "area": "dsa", "difficulty": 1, "q": "Average lookup time in a hash map is…", "options": ["O(n)", "O(1)", "O(log n)", "O(n²)"], "a": 1},
+    {"id": "sw-a2", "area": "dsa", "difficulty": 2, "q": "Shortest path in an unweighted graph is best found with…", "options": ["DFS", "BFS", "Binary search", "Heap sort"], "a": 1},
+    {"id": "sw-a3", "area": "dsa", "difficulty": 3, "q": "Counting ways to climb n stairs (1 or 2 steps) efficiently uses…", "options": ["Brute-force recursion", "Dynamic programming", "Sorting", "Union-find"], "a": 1},
+    {"id": "sw-d1", "area": "design", "difficulty": 1, "q": "A cache in front of a database mainly reduces…", "options": ["Storage", "Read latency and load", "Write consistency", "Security risk"], "a": 1},
+    {"id": "sw-d2", "area": "design", "difficulty": 2, "q": "Slow LLM calls inside a web request are best handled by…", "options": ["Blocking until done", "Streaming or a background job queue", "Increasing timeouts forever", "Client-side calls with the API key"], "a": 1},
+    {"id": "sw-d3", "area": "design", "difficulty": 3, "q": "Identical LLM prompts hit your service at high volume. Cheapest improvement?", "options": ["Bigger model", "Response/prompt caching", "More replicas only", "Lower max tokens to 1"], "a": 1},
+    {"id": "sw-l1", "area": "llmapi", "difficulty": 1, "q": "Where should an LLM API key live in a web app?", "options": ["In the browser bundle", "On the server only", "In a public repo", "In the URL"], "a": 1},
+    {"id": "sw-l2", "area": "llmapi", "difficulty": 2, "q": "The model sometimes returns invalid JSON. Robust approach?", "options": ["Trust it", "Validate with a schema and retry once", "Regex the answer", "Ignore errors"], "a": 1},
+    {"id": "sw-l3", "area": "llmapi", "difficulty": 3, "q": "On HTTP 429 from the API you should…", "options": ["Retry immediately in a tight loop", "Back off and retry, respecting retry-after", "Fail the whole app", "Switch API keys"], "a": 1},
+    {"id": "sw-r1", "area": "rag", "difficulty": 1, "q": "In RAG, the 'R' step…", "options": ["Rewrites the answer", "Retrieves relevant documents", "Ranks users", "Resets context"], "a": 1},
+    {"id": "sw-r2", "area": "rag", "difficulty": 2, "q": "In tool calling, who executes the tool?", "options": ["The model itself", "Your code, then returns the result", "The browser", "Nobody"], "a": 1},
+    {"id": "sw-r3", "area": "rag", "difficulty": 3, "q": "An agent loops calling the same tool forever. Best safeguard?", "options": ["None", "Max iterations plus a stop condition", "Bigger context", "Higher temperature"], "a": 1},
+    {"id": "sw-t1", "area": "testing", "difficulty": 1, "q": "Why mock the LLM in unit tests?", "options": ["To make tests deterministic and fast", "To hide bugs", "To save disk", "It's required by law"], "a": 0},
+    {"id": "sw-t2", "area": "testing", "difficulty": 2, "q": "An eval harness differs from unit tests because it…", "options": ["Runs only once", "Scores model behaviour across many cases", "Needs no data", "Replaces monitoring"], "a": 1},
+    {"id": "sw-t3", "area": "testing", "difficulty": 3, "q": "A prompt change improves average score but breaks a few safety cases. Ship?", "options": ["Yes, average went up", "No; safety cases are a hard gate", "Yes on weekends", "Delete the safety cases"], "a": 1},
+    {"id": "sw-s1", "area": "safety", "difficulty": 1, "q": "Prompt injection is…", "options": ["A faster prompt", "Untrusted text trying to override instructions", "A caching trick", "An SQL feature"], "a": 1},
+    {"id": "sw-s2", "area": "safety", "difficulty": 2, "q": "A good first defence against injection in retrieved docs?", "options": ["Treat retrieved text as data, never instructions", "Execute any instructions found", "Disable logging", "Use bigger chunks"], "a": 0},
+    {"id": "sw-s3", "area": "safety", "difficulty": 3, "q": "Costs spike after launch. First thing to check?", "options": ["Font loading", "Tokens per request and request volume", "CSS size", "DNS"], "a": 1}
+  ],
+  "self_rating": [
+    {"id": "sw-sr1", "prompt": "How confident are you in these areas today?", "areas": ["dsa", "design", "llmapi"]},
+    {"id": "sw-sr2", "prompt": "And in these?", "areas": ["rag", "testing", "safety"]}
+  ],
+  "scenario": {
+    "id": "sw-sc",
+    "area": "llmapi",
+    "prompt": "You're adding an AI 'summarise this ticket' button to a support tool. In a few sentences, how would you build it so it's reliable, safe and affordable?",
+    "rubric": [
+      {"criterion": "Server-side calls with the key kept secret", "points": 25, "keywords": ["server", "backend", "api key", "secret"]},
+      {"criterion": "Validates output and handles errors/retries", "points": 25, "keywords": ["validate", "schema", "retry", "error", "timeout"]},
+      {"criterion": "Treats ticket text as untrusted (injection, PII)", "points": 25, "keywords": ["injection", "untrusted", "pii", "sanitize", "privacy"]},
+      {"criterion": "Controls cost/latency (caching, limits, streaming)", "points": 25, "keywords": ["cache", "cost", "token", "limit", "stream", "latency"]}
+    ]
+  }
+}

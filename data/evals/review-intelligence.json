@@ -1,0 +1,25 @@
+{
+  "_note": "Review Intelligence eval set: 20 sample reviews (from data/samples/reviews.json) with expected theme and sentiment.",
+  "cases": [
+    {"id": "r01", "theme": "Instructor quality", "sentiment": "positive"},
+    {"id": "r02", "theme": "Mock interviews", "sentiment": "positive"},
+    {"id": "r04", "theme": "Refund process", "sentiment": "negative"},
+    {"id": "r05", "theme": "Career support", "sentiment": "positive"},
+    {"id": "r06", "theme": "Sales pressure", "sentiment": "negative"},
+    {"id": "r08", "theme": "Doubt resolution", "sentiment": "negative"},
+    {"id": "r10", "theme": "Instructor quality", "sentiment": "negative"},
+    {"id": "r12", "theme": "Class size / attention", "sentiment": "negative"},
+    {"id": "r13", "theme": "Curriculum & structure", "sentiment": "positive"},
+    {"id": "r14", "theme": "Price / value", "sentiment": "mixed"},
+    {"id": "r16", "theme": "Refund process", "sentiment": "negative"},
+    {"id": "r18", "theme": "Career support", "sentiment": "negative"},
+    {"id": "r20", "theme": "Instructor quality", "sentiment": "negative"},
+    {"id": "r21", "theme": "Scheduling", "sentiment": "positive"},
+    {"id": "r22", "theme": "Sales pressure", "sentiment": "negative"},
+    {"id": "r24", "theme": "Scheduling", "sentiment": "negative"},
+    {"id": "r28", "theme": "Refund process", "sentiment": "negative"},
+    {"id": "r30", "theme": "Sales pressure", "sentiment": "negative"},
+    {"id": "r34", "theme": "Mock interviews", "sentiment": "positive"},
+    {"id": "r40", "theme": "Price / value", "sentiment": "negative"}
+  ]
+}
