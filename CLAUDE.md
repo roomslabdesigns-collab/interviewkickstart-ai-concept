@@ -1,0 +1,35 @@
+# IK AI Copilot: engineering rules
+
+## Non-negotiable
+- Every page shows a thin grey bar at the top: "Independent concept by Thamada Ashish · Not affiliated with or endorsed by Interview Kickstart · Uses only public information and sample data". No Interview Kickstart logo; use the text wordmark "IK AI Copilot".
+- All sample data (sales calls, reviews, lessons, terms) is fictional, written by you, and labelled "Sample" in the UI. Never copy real reviews or private data.
+- Every AI call imports the shared guardrails from lib/ai/guardrails.ts.
+- No secrets in the client. The API key lives only in server routes.
+
+## Stack
+- Next.js (App Router) + TypeScript (strict) + Tailwind CSS
+- Claude API via @anthropic-ai/sdk, called only from app/api/** route handlers. Key: ANTHROPIC_API_KEY in .env.local (add .env.example; never commit .env.local).
+- Model names in one constant file lib/ai/models.ts: default "claude-sonnet-5-5"; use "claude-haiku-5-5" for cheap jobs (review labelling, eval judging) if quality holds.
+- Structured outputs: ask for JSON, validate with zod, retry once on invalid JSON, then show a friendly error.
+- Charts: Recharts. Retrieval: no vector DB; use simple keyword/BM25 search (minisearch) over the small data files and pass top passages with IDs for citations.
+- Voice: browser Web Speech API only.
+- Tests: Vitest for logic, Playwright for one happy-path test per module.
+
+## Design system (match the reference site's style)
+- Headings: Manrope (next/font/google), 40–44px page titles, weight 400 with key words in 700.
+- Body/UI: Inter, 16px body, 20px intro text.
+- Tailwind colour tokens: ink #324158, ink-dark #101828, muted #475467, muted-2 #667085, border #E4E7EC, surface #F9FAFB, accent #3996D2, danger #D14040, success #12B76A. Hero background gradient #EAF4FD → #FFFFFF (top to bottom).
+- Primary button: linear-gradient(#49A9F8, #3478B0), white Inter 600 16px, radius 3px, padding 12px 22px.
+- Secondary button: white, 1px #3478B0 border and text, radius 3px.
+- Cards: white, 1px border, radius 8px, shadow 0 1px 2px rgba(16,24,40,0.05).
+- Max width 1200px, generous white space, fully responsive.
+- Build shared components first and reuse them: Button, Card, Chip, Tag, DisclaimerBar, WhyThisExists, KpiCard.
+
+## Layout
+app/ (pages + app/api/<module>/route.ts), components/, lib/ai/ (client.ts, models.ts, guardrails.ts, json.ts, prompts/<module>.ts), lib/retrieval/, data/ (knowledge.json, written_terms.json, samples/, evals/, assessment/), tests/.
+
+## Way of working
+1. Before each phase, read its section in SPEC.md and write a short plan. Then build.
+2. Keep prompts in lib/ai/prompts/<module>.ts, not in components.
+3. After each phase run lint, typecheck, unit tests and that phase's Playwright test. Fix everything before reporting done.
+4. Report: what you built, how to try it, what you'd improve next. Commit with a clear message. Then stop.

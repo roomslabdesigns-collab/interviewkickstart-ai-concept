@@ -1,0 +1,92 @@
+{
+  "_note": "Public information only, summarised for this independent concept. AI features may only state facts from this file.",
+  "company_public_facts": [
+    "Live online classes taught by practitioners from top tech companies (\"700+ instructors\" per the public site).",
+    "\"40+ programs and modules customised for 19 domains\".",
+    "1:1 mock interviews with detailed feedback.",
+    "Career support: personal branding and behavioural workshops.",
+    "Programs are designed for working professionals.",
+    "A free webinar is available for anyone interested."
+  ],
+  "programs": [
+    {
+      "id": "genai-agentic-interview-lab",
+      "name": "Transformative GenAI & Agentic AI + Interview Lab",
+      "duration": "14 weeks",
+      "versions": ["All", "Engineering Managers", "Product Managers", "Tech Professionals", "TPMs", "Software Engineers", "Data Engineers"],
+      "who_for": "Working tech professionals who want domain-specific AI skills plus interview preparation. Versions exist for EMs, PMs, TPMs, SWEs, Data Engineers and general tech professionals.",
+      "learn": [
+        "Live, practical training in Agentic AI and Generative AI tools",
+        "Content tailored to your domain (e.g. the PM, EM, TPM, SWE or DE version)",
+        "MAANG-focused interview preparation"
+      ]
+    },
+    {
+      "id": "transformative-genai",
+      "name": "Transformative GenAI program",
+      "duration": "3 months",
+      "versions": [],
+      "who_for": "Working professionals who want to upskill in Generative AI.",
+      "learn": [
+        "Generative AI concepts and tools",
+        "Live online classes with practitioners",
+        "Applying GenAI in your current role"
+      ]
+    },
+    {
+      "id": "flagship-ml",
+      "name": "Flagship Machine Learning program",
+      "duration": "6 + 4 months",
+      "versions": [],
+      "who_for": "Professionals aiming for machine-learning roles who can commit to a longer program.",
+      "learn": [
+        "Machine learning, taught live by practitioners",
+        "A longer, in-depth track (6 + 4 months)",
+        "1:1 mock interviews with detailed feedback"
+      ]
+    },
+    {
+      "id": "agentic-ai-career-accelerator",
+      "name": "Agentic AI Career Accelerator",
+      "duration": "12 weeks",
+      "versions": [],
+      "who_for": "Professionals who want to move into Agentic AI work.",
+      "learn": [
+        "An Agentic AI track",
+        "Delivered in industry partnership with PwC India",
+        "Live online classes with practitioners"
+      ]
+    },
+    {
+      "id": "fde-track",
+      "name": "Forward Deployed AI Engineering (FDE) track",
+      "duration": "Not confirmed in our data",
+      "versions": [],
+      "who_for": "Engineers interested in forward deployed AI engineering roles.",
+      "learn": [
+        "Forward deployed AI engineering",
+        "Live online classes with practitioners",
+        "Career support: personal branding and behavioural workshops"
+      ]
+    },
+    {
+      "id": "interview-prep-lab",
+      "name": "Interview Prep Lab (MAANG+ interviews)",
+      "duration": "3 months",
+      "versions": [],
+      "who_for": "Professionals preparing for MAANG+ interviews.",
+      "learn": [
+        "Preparation for MAANG+ interviews",
+        "1:1 mock interviews with detailed feedback",
+        "Behavioural workshops and personal branding"
+      ]
+    }
+  ],
+  "unknown_must_not_answer": [
+    "Exact price, discounts, EMI terms",
+    "Refund policy details",
+    "Any placement or job guarantee",
+    "Exact class timings or time zone",
+    "Salary outcomes for a specific person"
+  ]
+}
