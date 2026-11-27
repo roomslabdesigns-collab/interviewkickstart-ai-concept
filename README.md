@@ -1,4 +1,4 @@
-# IK AI Copilot
+# InterviewKickstart: AI features concept
 
 Independent portfolio concept by Thamada Ashish. Not affiliated with or endorsed by Interview Kickstart. Uses only public information and sample data.
 

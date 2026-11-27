@@ -1,7 +1,8 @@
-# IK AI Copilot: engineering rules
+# InterviewKickstart concept: engineering rules
 
 ## Non-negotiable
-- Every page shows a thin grey bar at the top: "Independent concept by Thamada Ashish · Not affiliated with or endorsed by Interview Kickstart · Uses only public information and sample data". No Interview Kickstart logo; use the text wordmark "IK AI Copilot".
+- Every page shows a thin grey bar at the top: "Independent concept by Thamada Ashish · Not affiliated with or endorsed by Interview Kickstart · Uses only public information and sample data". No Interview Kickstart logo; use the plain text wordmark "InterviewKickstart".
+- Module pages look like a real product page: no "Module N" eyebrow/title/intro header and no "Why this exists" panel, even where SPEC.md lists one.
 - All sample data (sales calls, reviews, lessons, terms) is fictional, written by you, and labelled "Sample" in the UI. Never copy real reviews or private data.
 - Every AI call imports the shared guardrails from lib/ai/guardrails.ts.
 - No secrets in the client. The API key lives only in server routes.
@@ -23,7 +24,7 @@
 - Secondary button: white, 1px #3478B0 border and text, radius 3px.
 - Cards: white, 1px border, radius 8px, shadow 0 1px 2px rgba(16,24,40,0.05).
 - Max width 1200px, generous white space, fully responsive.
-- Build shared components first and reuse them: Button, Card, Chip, Tag, DisclaimerBar, WhyThisExists, KpiCard.
+- Build shared components first and reuse them: Button, Card, Chip, Tag, DisclaimerBar, KpiCard.
 
 ## Layout
 app/ (pages + app/api/<module>/route.ts), components/, lib/ai/ (client.ts, models.ts, guardrails.ts, json.ts, prompts/<module>.ts), lib/retrieval/, data/ (knowledge.json, written_terms.json, samples/, evals/, assessment/), tests/.

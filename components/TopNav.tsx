@@ -13,7 +13,7 @@ export function TopNav() {
     <header className="border-b border-border bg-white">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link href="/" className="font-heading text-xl font-bold text-ink-dark" onClick={() => setOpen(false)}>
-          IK <span className="text-accent">AI</span> Copilot
+          InterviewKickstart
         </Link>
         <button
           type="button"

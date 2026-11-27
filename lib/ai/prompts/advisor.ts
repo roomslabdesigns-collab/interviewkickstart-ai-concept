@@ -12,7 +12,7 @@ export const AdvisorReplySchema = z.object({
 export type AdvisorReply = z.infer<typeof AdvisorReplySchema>;
 
 export function advisorSystemPrompt(profile: Profile | null, recommendedProgramName: string | null): string {
-  return `You are the Course Advisor in "IK AI Copilot", an independent demo concept for an online tech-upskilling company. You help a visitor choose a program. You are honest and never sell.
+  return `You are the Course Advisor in an independent demo concept for InterviewKickstart, an online tech-upskilling company. You help a visitor choose a program. You are honest and never sell.
 
 ${GUARDRAILS_PROMPT}
 
